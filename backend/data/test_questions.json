@@ -1,0 +1,22 @@
+[
+  {"id": 1, "question": "¿Cuáles fueron las ventas totales del último mes?", "category": "ventas"},
+  {"id": 2, "question": "¿Cuál es el top 5 de productos más vendidos?", "category": "productos"},
+  {"id": 3, "question": "¿Qué país generó más ingresos este año?", "category": "clientes"},
+  {"id": 4, "question": "¿Cuántas devoluciones tuvimos en el último trimestre?", "category": "devoluciones"},
+  {"id": 5, "question": "¿Cuál es el promedio de venta por transacción?", "category": "ventas"},
+  {"id": 6, "question": "¿Qué día de la semana se vende más?", "category": "tiempo"},
+  {"id": 7, "question": "¿Cuáles son los 3 clientes que más han comprado?", "category": "clientes"},
+  {"id": 8, "question": "¿Cómo han evolucionado las ventas mes a mes este año?", "category": "tiempo"},
+  {"id": 9, "question": "¿Qué producto tiene el mayor precio unitario promedio?", "category": "productos"},
+  {"id": 10, "question": "¿Cuál es el total de ventas excluyendo las devoluciones?", "category": "ventas"},
+  {"id": 11, "question": "¿Qué porcentaje de las ventas son devoluciones?", "category": "devoluciones"},
+  {"id": 12, "question": "¿Cuáles son los 10 productos menos vendidos?", "category": "productos"},
+  {"id": 13, "question": "¿En qué mes se registró la mayor cantidad de transacciones?", "category": "tiempo"},
+  {"id": 14, "question": "¿Cuántos clientes únicos han comprado en el último año?", "category": "clientes"},
+  {"id": 15, "question": "¿Cuál es la venta más grande registrada en la historia?", "category": "ventas"},
+  {"id": 16, "question": "¿Qué países tienen más de 1000 transacciones?", "category": "clientes"},
+  {"id": 17, "question": "¿Cuál es el ingreso total por cada año disponible?", "category": "tiempo"},
+  {"id": 18, "question": "¿Qué productos se vendieron en el mes de enero?", "category": "productos"},
+  {"id": 19, "question": "¿Cuál es la cantidad total de unidades vendidas por país?", "category": "clientes"},
+  {"id": 20, "question": "¿Cuántas facturas únicas hay en la base de datos?", "category": "ventas"}
+]

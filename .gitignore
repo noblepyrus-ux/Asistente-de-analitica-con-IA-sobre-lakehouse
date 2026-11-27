@@ -1,0 +1,15 @@
+# Variables de entorno (credenciales)
+.env
+
+# Entorno virtual
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db

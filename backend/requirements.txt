@@ -1,0 +1,21 @@
+# Migración S3 → Neon
+boto3
+pandas
+pyarrow
+psycopg2-binary
+python-dotenv
+
+# FastAPI
+fastapi
+uvicorn[standard]
+pydantic
+
+# LangChain + SQL Agent
+langchain
+langchain-community
+langchain-openai
+langchain-experimental
+SQLAlchemy
+
+# Gráficas
+plotly
