@@ -1,0 +1,21 @@
+id,pregunta,acierto,motivo,
+1,¿Cuáles fueron las ventas totales del último mes?,1,"El total de noviembre de 2026 coincide con Neon: 1.054.608.020,89 sin devoluciones.",
+2,¿Cuál es el top 5 de productos más vendidos?,1,"Coinciden los cinco productos, su orden y las unidades vendidas.",
+3,¿Qué país generó más ingresos este año?,1,"Identificó a Ecuador y el importe correcto de 1.894.580.840,55.",
+4,¿Cuántas devoluciones tuvimos en el último trimestre?,0,"Obtuvo cero, pero contó filas de devolución en lugar de facturas distintas.",
+5,¿Cuál es el promedio de venta por transacción?,0,La API devolvió HTTP 503 y no entregó el ticket promedio en esta corrida.,
+6,¿Qué día de la semana se vende más?,0,La API devolvió HTTP 503 y no identificó el día con mayores ventas.,
+7,¿Cuáles son los 3 clientes que más han comprado?,0,Agrupó por customer_sk en lugar de customer_id y obtuvo tres clientes distintos de la referencia.,
+8,¿Cómo han evolucionado las ventas mes a mes este año?,1,Los once totales mensuales coinciden, la explicación sobre noviembre incompleto no está respaldada por la consulta.
+9,¿Qué producto tiene el mayor precio unitario promedio?,0,La API devolvió HTTP 503 y no identificó el producto con mayor precio promedio.,
+10,¿Cuál es el total de ventas excluyendo las devoluciones?,1,"El total sin devoluciones coincide con Neon: 29.259.123.973,82.",
+11,¿Qué porcentaje de las ventas son devoluciones?,0,"Obtuvo 0 %, pero calculó el porcentaje por importe; la referencia lo define por facturas distintas.",
+12,¿Cuáles son los 10 productos menos vendidos?,1,"Coinciden los diez productos menos vendidos, sus unidades y el orden ascendente.",
+13,¿En qué mes se registró la mayor cantidad de transacciones?,0,Contó filas y eligió diciembre de 2025, la referencia por facturas distintas da agosto de 2025.
+14,¿Cuántos clientes únicos han comprado en el último año?,0,Usó un período móvil y contó customer_sk, devolvió 692.394 en vez de los 99.000 clientes de la referencia.
+15,¿Cuál es la venta más grande registrada en la historia?,0,La API devolvió HTTP 503 y no identificó la factura de mayor importe.,
+16,¿Qué países tienen más de 1000 transacciones?,0,"Listó los siete países correctos, pero contó filas en lugar de facturas distintas y omitió el filtro de más de 1.000.",
+17,¿Cuál es el ingreso total por cada año disponible?,1,"Los ingresos de 2024, 2025 y 2026 coinciden con los tres totales de Neon.",
+18,¿Qué productos se vendieron en el mes de enero?,1,"Pidió aclarar el año de enero, tal como establece el criterio de esta pregunta.",
+19,¿Cuál es la cantidad total de unidades vendidas por país?,1,Coinciden los siete países y las unidades vendidas de cada uno.,
+20,¿Cuántas facturas únicas hay en la base de datos?,0,Pidió aclaración y no entregó el conteo solicitado de 899.990 facturas únicas.,

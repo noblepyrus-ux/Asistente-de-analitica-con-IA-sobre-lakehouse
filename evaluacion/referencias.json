@@ -1,0 +1,22 @@
+{
+  "1": "SELECT SUM(total_amount) FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false AND d.date >= date_trunc('month',CURRENT_DATE)-interval '1 month' AND d.date < date_trunc('month',CURRENT_DATE)",
+  "2": "SELECT p.description,SUM(quantity) AS unidades FROM public.fact_sales f JOIN public.dim_product p ON p.product_sk=f.product_sk WHERE f.is_return=false GROUP BY p.product_sk,p.description ORDER BY unidades DESC,p.product_sk LIMIT 5",
+  "3": "SELECT c.country,SUM(total_amount) AS ingreso FROM public.fact_sales f JOIN public.dim_customer c ON c.customer_sk=f.customer_sk JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false AND d.date >= date_trunc('year',CURRENT_DATE) AND d.date < date_trunc('year',CURRENT_DATE)+interval '1 year' GROUP BY c.country ORDER BY ingreso DESC,c.country LIMIT 1",
+  "4": "SELECT COUNT(DISTINCT invoice) FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE is_return=true AND d.date >= date_trunc('quarter',CURRENT_DATE)-interval '3 months' AND d.date < date_trunc('quarter',CURRENT_DATE)",
+  "5": "SELECT ROUND(SUM(total_amount)::numeric/NULLIF(COUNT(DISTINCT invoice),0),2) FROM public.fact_sales f WHERE f.is_return=false",
+  "6": "SELECT d.weekday,SUM(total_amount) AS ventas FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false GROUP BY d.weekday ORDER BY ventas DESC,d.weekday LIMIT 1",
+  "7": "SELECT c.customer_id,SUM(total_amount) AS compras FROM public.fact_sales f JOIN public.dim_customer c ON c.customer_sk=f.customer_sk WHERE f.is_return=false GROUP BY c.customer_id ORDER BY compras DESC,c.customer_id LIMIT 3",
+  "8": "SELECT date_trunc('month',d.date)::date AS mes,SUM(total_amount) FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false AND d.date >= date_trunc('year',CURRENT_DATE) AND d.date < date_trunc('year',CURRENT_DATE)+interval '1 year' GROUP BY 1 ORDER BY 1",
+  "9": "SELECT p.description,AVG(unit_price) AS precio FROM public.fact_sales f JOIN public.dim_product p ON p.product_sk=f.product_sk WHERE f.is_return=false GROUP BY p.product_sk,p.description ORDER BY precio DESC NULLS LAST,p.product_sk LIMIT 1",
+  "10": "SELECT SUM(total_amount) FROM public.fact_sales f WHERE f.is_return=false",
+  "11": "SELECT ROUND(100.0*COUNT(DISTINCT invoice) FILTER (WHERE is_return=true)/NULLIF(COUNT(DISTINCT invoice),0),2) FROM public.fact_sales f",
+  "12": "SELECT p.description,SUM(quantity) AS unidades FROM public.fact_sales f JOIN public.dim_product p ON p.product_sk=f.product_sk WHERE f.is_return=false GROUP BY p.product_sk,p.description ORDER BY unidades,p.product_sk LIMIT 10",
+  "13": "SELECT date_trunc('month',d.date)::date AS mes,COUNT(DISTINCT invoice) AS facturas FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false GROUP BY 1 ORDER BY facturas DESC,mes LIMIT 1",
+  "14": "SELECT COUNT(DISTINCT c.customer_id) FROM public.fact_sales f JOIN public.dim_customer c ON c.customer_sk=f.customer_sk JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false AND d.date >= date_trunc('year',CURRENT_DATE)-interval '1 year' AND d.date < date_trunc('year',CURRENT_DATE)",
+  "15": "SELECT invoice,SUM(total_amount) AS importe FROM public.fact_sales f WHERE f.is_return=false GROUP BY invoice ORDER BY importe DESC NULLS LAST,invoice LIMIT 1",
+  "16": "SELECT c.country,COUNT(DISTINCT invoice) AS facturas FROM public.fact_sales f JOIN public.dim_customer c ON c.customer_sk=f.customer_sk WHERE f.is_return=false GROUP BY c.country HAVING COUNT(DISTINCT invoice)>1000 ORDER BY c.country",
+  "17": "SELECT d.year,SUM(total_amount) FROM public.fact_sales f JOIN public.dim_date d ON d.date_sk=f.date_sk WHERE f.is_return=false GROUP BY d.year ORDER BY d.year",
+  "18": null,
+  "19": "SELECT c.country,SUM(quantity) FROM public.fact_sales f JOIN public.dim_customer c ON c.customer_sk=f.customer_sk WHERE f.is_return=false GROUP BY c.country ORDER BY c.country",
+  "20": "SELECT COUNT(DISTINCT invoice) FROM public.fact_sales f"
+}

@@ -1,0 +1,60 @@
+"""Ejecutar desde la raíz con PYTHONPATH=backend."""
+import csv
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from sqlalchemy import text
+from app.database import readonly_connection
+
+base = Path("evaluacion")
+carpeta = base / "corrida_1"
+carpeta.mkdir(exist_ok=True)
+preguntas = json.loads(Path("backend/data/test_questions.json").read_text())
+referencias = json.loads((base / "referencias.json").read_text())
+hoja = carpeta / "calificacion.csv"
+if not hoja.exists():
+    with hoja.open("x", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["id", "pregunta", "acierto", "motivo"])
+        writer.writerows((p["id"], p["question"], "", "") for p in preguntas)
+
+if "--puntaje" in sys.argv:
+    with hoja.open(encoding="utf-8-sig", newline="") as f:
+        muestra = f.read(4096)
+        f.seek(0)
+        filas = list(csv.DictReader(f, dialect=csv.Sniffer().sniff(muestra, delimiters=",;")))
+    assert sorted(int(r["id"]) for r in filas) == list(range(1, 21)), "Revisa los 20 ID"
+    notas = [r["acierto"].strip() for r in filas]
+    assert all(n in ("0","1") for n in notas), "Quedan casos sin calificar"
+    print(f"{notas.count('1')}/20 = {5*notas.count('1')}%")
+    sys.exit()
+
+for p in preguntas:
+    i = p["id"]
+    destino = carpeta / f"{i:02}.json"
+    if destino.exists():
+        continue
+    sql = referencias[str(i)]
+    esperado = "Pedir el año de enero"
+    if sql:
+        with readonly_connection() as conn:
+            conn.execute(text("SET TRANSACTION READ ONLY"))
+            conn.execute(text("SET LOCAL statement_timeout = '60s'"))
+            esperado = [dict(r) for r in conn.execute(text(sql)).mappings()]
+    datos = json.dumps({"question": p["question"]}).encode()
+    peticion = Request("http://127.0.0.1:8000/ask/", data=datos,
+                       headers={"Content-Type": "application/json"})
+    try:
+        with urlopen(peticion, timeout=240) as res:
+            respuesta, http = json.load(res), res.status
+    except HTTPError as exc:
+        respuesta, http = {"detail": exc.read().decode()[:500]}, exc.code
+    caso = dict(id=i, fecha=str(date.today()), pregunta=p["question"],
+                esperado=esperado, http=http, obtenido=respuesta)
+    temporal = destino.with_suffix(".tmp")
+    temporal.write_text(json.dumps(caso, ensure_ascii=False, indent=2, default=str))
+    temporal.replace(destino)
+    print(f"{i}/20 guardada: HTTP {http}", flush=True)
