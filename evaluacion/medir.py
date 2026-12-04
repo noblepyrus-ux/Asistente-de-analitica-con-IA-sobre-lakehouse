@@ -26,6 +26,7 @@ if "--puntaje" in sys.argv:
         muestra = f.read(4096)
         f.seek(0)
         filas = list(csv.DictReader(f, dialect=csv.Sniffer().sniff(muestra, delimiters=",;")))
+    filas = [r for r in filas if r["id"].strip() or r["pregunta"].strip()]
     assert sorted(int(r["id"]) for r in filas) == list(range(1, 21)), "Revisa los 20 ID"
     notas = [r["acierto"].strip() for r in filas]
     assert all(n in ("0","1") for n in notas), "Quedan casos sin calificar"

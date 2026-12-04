@@ -1,0 +1,40 @@
+{
+  "id": 14,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuántos clientes únicos han comprado en el último año?",
+  "esperado": [
+    {
+      "count": 99000
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántos clientes únicos han comprado en el último año?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "En el último año (del 2025‑12‑04 al 2026‑12‑03) hubo **692 394 clientes únicos** que realizaron compras (excluyendo devoluciones).",
+    "sql": "SELECT COUNT(DISTINCT fs.customer_sk) AS unique_customers FROM public.fact_sales AS fs JOIN public.dim_date AS dd ON fs.date_sk = dd.date_sk WHERE fs.is_return = FALSE AND dd.date BETWEEN CAST('2025-12-04' AS DATE) AND CAST('2026-12-03' AS DATE)",
+    "results": [
+      {
+        "unique_customers": 692394
+      }
+    ],
+    "grafica": null,
+    "analisis": "En el último año (del 2025‑12‑04 al 2026‑12‑03) hubo **692 394 clientes únicos** que realizaron compras (excluyendo devoluciones).",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT COUNT(DISTINCT fs.customer_sk) AS unique_customers FROM public.fact_sales AS fs JOIN public.dim_date AS dd ON fs.date_sk = dd.date_sk WHERE fs.is_return = FALSE AND dd.date BETWEEN CAST('2025-12-04' AS DATE) AND CAST('2026-12-03' AS DATE)",
+        "results": [
+          {
+            "unique_customers": 692394
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

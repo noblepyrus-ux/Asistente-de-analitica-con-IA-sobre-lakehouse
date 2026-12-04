@@ -1,0 +1,40 @@
+{
+  "id": 10,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuál es el total de ventas excluyendo las devoluciones?",
+  "esperado": [
+    {
+      "sum": "29259123973.82"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es el total de ventas excluyendo las devoluciones?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "El total de ventas, excluyendo las devoluciones, es **29 259 123 973.82**.",
+    "sql": "SELECT SUM(total_amount) AS total_sales_excl_returns FROM public.fact_sales WHERE is_return = FALSE",
+    "results": [
+      {
+        "total_sales_excl_returns": 29259123973.82
+      }
+    ],
+    "grafica": null,
+    "analisis": "El total de ventas, excluyendo las devoluciones, es **29 259 123 973.82**.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT SUM(total_amount) AS total_sales_excl_returns FROM public.fact_sales WHERE is_return = FALSE",
+        "results": [
+          {
+            "total_sales_excl_returns": 29259123973.82
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

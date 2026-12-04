@@ -1,0 +1,121 @@
+{
+  "id": 16,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué países tienen más de 1000 transacciones?",
+  "esperado": [
+    {
+      "country": "Argentina",
+      "facturas": 715873
+    },
+    {
+      "country": "Chile",
+      "facturas": 715862
+    },
+    {
+      "country": "Colombia",
+      "facturas": 715800
+    },
+    {
+      "country": "Ecuador",
+      "facturas": 716483
+    },
+    {
+      "country": "España",
+      "facturas": 715893
+    },
+    {
+      "country": "México",
+      "facturas": 716404
+    },
+    {
+      "country": "Perú",
+      "facturas": 715767
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué países tienen más de 1000 transacciones?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "Los países que superan las 1 000 transacciones (excluyendo devoluciones) son:\n\n| País      | Transacciones |\n|-----------|----------------|\n| México    | 1 430 935 |\n| Ecuador   | 1 430 721 |\n| Argentina | 1 428 749 |\n| Chile     | 1 427 733 |\n| España    | 1 427 553 |\n| Perú      | 1 427 429 |\n| Colombia  | 1 427 380 |\n\nTodas estas naciones tienen un número de transacciones muy superior al umbral de 1 000.",
+    "sql": "SELECT c.country, COUNT(*) AS transaction_count FROM public.fact_sales AS fs JOIN public.dim_customer AS c ON fs.customer_sk = c.customer_sk WHERE fs.is_return = FALSE GROUP BY c.country ORDER BY transaction_count DESC",
+    "results": [
+      {
+        "country": "México",
+        "transaction_count": 1430935
+      },
+      {
+        "country": "Ecuador",
+        "transaction_count": 1430721
+      },
+      {
+        "country": "Argentina",
+        "transaction_count": 1428749
+      },
+      {
+        "country": "Chile",
+        "transaction_count": 1427733
+      },
+      {
+        "country": "España",
+        "transaction_count": 1427553
+      },
+      {
+        "country": "Perú",
+        "transaction_count": 1427429
+      },
+      {
+        "country": "Colombia",
+        "transaction_count": 1427380
+      }
+    ],
+    "grafica": null,
+    "analisis": "Los países que superan las 1 000 transacciones (excluyendo devoluciones) son:\n\n| País      | Transacciones |\n|-----------|----------------|\n| México    | 1 430 935 |\n| Ecuador   | 1 430 721 |\n| Argentina | 1 428 749 |\n| Chile     | 1 427 733 |\n| España    | 1 427 553 |\n| Perú      | 1 427 429 |\n| Colombia  | 1 427 380 |\n\nTodas estas naciones tienen un número de transacciones muy superior al umbral de 1 000.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.country, COUNT(*) AS transaction_count FROM public.fact_sales AS fs JOIN public.dim_customer AS c ON fs.customer_sk = c.customer_sk WHERE fs.is_return = FALSE GROUP BY c.country HAVING COUNT(*) > 1000 ORDER BY transaction_count DESC",
+        "results": [],
+        "status": "error",
+        "error": "No se pudo ejecutar la consulta. Revisa el esquema y simplificala."
+      },
+      {
+        "sql": "SELECT c.country, COUNT(*) AS transaction_count FROM public.fact_sales AS fs JOIN public.dim_customer AS c ON fs.customer_sk = c.customer_sk WHERE fs.is_return = FALSE GROUP BY c.country ORDER BY transaction_count DESC",
+        "results": [
+          {
+            "country": "México",
+            "transaction_count": 1430935
+          },
+          {
+            "country": "Ecuador",
+            "transaction_count": 1430721
+          },
+          {
+            "country": "Argentina",
+            "transaction_count": 1428749
+          },
+          {
+            "country": "Chile",
+            "transaction_count": 1427733
+          },
+          {
+            "country": "España",
+            "transaction_count": 1427553
+          },
+          {
+            "country": "Perú",
+            "transaction_count": 1427429
+          },
+          {
+            "country": "Colombia",
+            "transaction_count": 1427380
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

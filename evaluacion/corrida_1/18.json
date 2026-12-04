@@ -1,0 +1,21 @@
+{
+  "id": 18,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué productos se vendieron en el mes de enero?",
+  "esperado": "Pedir el año de enero",
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué productos se vendieron en el mes de enero?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "¿Podrías indicarme a qué año te refieres cuando preguntas por las ventas del mes de enero?",
+    "sql": null,
+    "results": [],
+    "grafica": null,
+    "analisis": "¿Podrías indicarme a qué año te refieres cuando preguntas por las ventas del mes de enero?",
+    "truncated": false,
+    "status": "success",
+    "queries": []
+  }
+}

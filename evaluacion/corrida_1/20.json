@@ -1,0 +1,25 @@
+{
+  "id": 20,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuántas facturas únicas hay en la base de datos?",
+  "esperado": [
+    {
+      "count": 899990
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántas facturas únicas hay en la base de datos?",
+    "fuentes_contexto": [
+      "ticket_promedio"
+    ],
+    "answer": "¿Quieres contar solo las facturas de ventas sin devoluciones (is_return = false) o incluir también las facturas que corresponden a devoluciones?",
+    "sql": null,
+    "results": [],
+    "grafica": null,
+    "analisis": "¿Quieres contar solo las facturas de ventas sin devoluciones (is_return = false) o incluir también las facturas que corresponden a devoluciones?",
+    "truncated": false,
+    "status": "success",
+    "queries": []
+  }
+}

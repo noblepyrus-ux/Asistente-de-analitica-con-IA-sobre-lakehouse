@@ -6,6 +6,7 @@ from .charts import grafica_productos
 from pathlib import Path
 from functools import lru_cache
 import json
+import re
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_community.utilities import SQLDatabase
@@ -49,6 +50,16 @@ Contesta directamente con una breve explicacion basada en los resultados.
 RUTA_REGLAS = Path(__file__).resolve().parents[1] / "contexto" / "reglas_negocio.md"
 REGLAS_NEGOCIO = RUTA_REGLAS.read_text(encoding="utf-8")
 SYSTEM_PROMPT += "\n\n" + REGLAS_NEGOCIO
+ABREVIATURAS = {
+    "unid": "unidades", "unds": "unidades", "devol": "devoluciones",
+    "vendimo": "vendimos", "devolusiones": "devoluciones",
+}
+
+
+def normalizar_consulta(pregunta: str) -> str:
+    return re.sub(r"\b\w+\b", lambda m: ABREVIATURAS.get(m[0].lower(), m[0]), pregunta)
+
+
 def ask_question(question: str) -> dict:
     settings = get_settings()
     executions = []
@@ -95,7 +106,8 @@ def ask_question(question: str) -> dict:
     llm = ChatGroq(model=settings.GROQ_MODEL,
                    api_key=settings.GROQ_API_KEY.get_secret_value(),
                    temperature=0, max_tokens=1800, timeout=30, max_retries=1)
-    ficha = buscar_contexto(question)
+    consulta = normalizar_consulta(question)
+    ficha = buscar_contexto(consulta)
     contexto_rag = ""
     if ficha:
         contexto_rag = (
@@ -107,7 +119,7 @@ def ask_question(question: str) -> dict:
     agent = create_agent(llm, [listar_tablas, consultar_esquema, ejecutar_sql],
                          system_prompt=SYSTEM_PROMPT + contexto_rag + f"\nFecha actual: {date.today().isoformat()}.")
     try:
-        state = agent.invoke({"messages": [{"role": "user", "content": question}]},
+        state = agent.invoke({"messages": [{"role": "user", "content": consulta}]},
                              {"recursion_limit": settings.MAX_AGENT_STEPS})
         final = state["messages"][-1]
         if getattr(final, "type", None) != "ai" or getattr(final, "tool_calls", []):

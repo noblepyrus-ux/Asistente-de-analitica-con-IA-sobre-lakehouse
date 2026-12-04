@@ -20,16 +20,36 @@ La advertencia corresponde a la deprecacion de `langchain-community`, del cual
 se utiliza SQLDatabase conforme al tutorial consultado. No impidio las pruebas.
 No se deben actualizar dependencias sin repetirlas.
 
-No se verificaron Neon, permisos efectivos, resultados Gold, capacidad semantica
-real de Groq, facturacion, UI manual de Swagger ni el porcentaje de las 20
-preguntas. No hay credenciales configuradas para esas pruebas. Ninguna llamada
-real a AWS, Neon o Groq fue necesaria para estas pruebas.
+## Segunda entrega
 
-El contexto local de negocio sigue las reglas del clon. Confirmar su correspondencia
-con Neon y las tablas reales antes de evaluar la segunda entrega.
+La primera corrida obtuvo **9 aciertos de 20 (45 %)**. Consulta la [calificación por pregunta](evaluacion/corrida_1/calificacion.csv) y las [respuestas guardadas](evaluacion/corrida_1/). Las capturas siguientes documentan pruebas manuales adicionales.
 
-El repositorio original estaba montado en solo lectura; los cambios se prepararon
-en una copia temporal. El paquete adjunto incluye un aplicador que verifica hashes
-antes de escribir, permite revision en seco y no toca `.env`, `.git`, datos ni
-servicios externos. El parche excluye la version antigua de `.env.example` para
-no reproducir su credencial. El aplicador si instala su reemplazo saneado.
+Las [reglas CAG](backend/contexto/reglas_negocio.md) definen las métricas. El [agente](backend/app/agent.py) incorpora las fichas seleccionadas mediante [búsqueda vectorial](backend/app/rag.py). El equipo confirmó en Neon el total de ventas sin devoluciones de 29.259.123.973,82. En el ranking por unidades, el set de bolígrafos superó a la agenda por 12.309 unidades. [Abrir la gráfica HTML](evaluacion/graficas/top_5_productos.html).
+
+### Ranking de productos en Swagger
+
+![Ranking de productos en Swagger](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2018-23-17.png)
+
+### Consulta informal sobre unidades del teclado
+
+![Consulta informal sobre unidades del teclado](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2020-06-18.png)
+
+### Gráfica de los cinco productos más vendidos
+
+![Gráfica de los cinco productos más vendidos](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2020-14-43.png)
+
+### Consulta sobre tazas sin devoluciones
+
+![Consulta sobre tazas sin devoluciones](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2023-25-51.png)
+
+### Ranking con una pregunta abreviada
+
+![Ranking con una pregunta abreviada](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2023-37-54.png)
+
+### Consulta de ventas sin devoluciones
+
+![Consulta de ventas sin devoluciones](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2023-40-11.png)
+
+### Error de validación del cuerpo de la solicitud (HTTP 422)
+
+![Error de validación del cuerpo de la solicitud (HTTP 422)](docs/evidencias/Captura%20de%20pantalla%20de%202026-12-03%2023-41-37.png)

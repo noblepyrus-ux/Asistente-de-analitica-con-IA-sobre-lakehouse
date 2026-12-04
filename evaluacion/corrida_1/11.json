@@ -1,0 +1,42 @@
+{
+  "id": 11,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué porcentaje de las ventas son devoluciones?",
+  "esperado": [
+    {
+      "round": "0.00"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué porcentaje de las ventas son devoluciones?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "El total de `total_amount` en la tabla **fact_sales** es **29 259 123 973.82** y la suma de los importes de las filas marcadas como devolución (`is_return = true`) es **0**.  \n\nPor lo tanto, el porcentaje de ventas que corresponde a devoluciones es:\n\n\\[\n\\frac{0}{29 259 123 973.82}\\times 100 = 0\\%\n\\]\n\n**Resultado:** 0 % de las ventas son devoluciones.",
+    "sql": "SELECT SUM(total_amount) AS total_sales, SUM(CASE WHEN is_return THEN total_amount ELSE 0 END) AS total_returns FROM public.fact_sales",
+    "results": [
+      {
+        "total_sales": 29259123973.82,
+        "total_returns": 0
+      }
+    ],
+    "grafica": null,
+    "analisis": "El total de `total_amount` en la tabla **fact_sales** es **29 259 123 973.82** y la suma de los importes de las filas marcadas como devolución (`is_return = true`) es **0**.  \n\nPor lo tanto, el porcentaje de ventas que corresponde a devoluciones es:\n\n\\[\n\\frac{0}{29 259 123 973.82}\\times 100 = 0\\%\n\\]\n\n**Resultado:** 0 % de las ventas son devoluciones.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT SUM(total_amount) AS total_sales, SUM(CASE WHEN is_return THEN total_amount ELSE 0 END) AS total_returns FROM public.fact_sales",
+        "results": [
+          {
+            "total_sales": 29259123973.82,
+            "total_returns": 0
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

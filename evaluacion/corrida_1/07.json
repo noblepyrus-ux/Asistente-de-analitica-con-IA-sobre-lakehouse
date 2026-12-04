@@ -1,0 +1,98 @@
+{
+  "id": 7,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuáles son los 3 clientes que más han comprado?",
+  "esperado": [
+    {
+      "customer_id": 5876,
+      "compras": "494619.82"
+    },
+    {
+      "customer_id": 8968,
+      "compras": "488528.78"
+    },
+    {
+      "customer_id": 10933,
+      "compras": "481170.72"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuáles son los 3 clientes que más han comprado?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "Los tres clientes con mayor compra (excluyendo devoluciones) son:\n\n| customer_id | country | total ventas |\n|-------------|---------|--------------|\n| 64398 | España | 144 292,52 |\n| 41056 | Ecuador | 142 017,31 |\n| 89781 | Chile | 139 689,75 |\n\nSe sumó **total_amount** de `fact_sales` donde `is_return = false`, se agruparon por `customer_sk` y se unieron los datos de `dim_customer` para obtener el identificador y país.",
+    "sql": "SELECT c.customer_id, c.country, c.customer_sk FROM public.dim_customer AS c WHERE c.customer_sk IN (25769828658, 63226, 25769848306)",
+    "results": [
+      {
+        "customer_id": 41056,
+        "country": "Ecuador",
+        "customer_sk": 63226
+      },
+      {
+        "customer_id": 64398,
+        "country": "España",
+        "customer_sk": 25769828658
+      },
+      {
+        "customer_id": 89781,
+        "country": "Chile",
+        "customer_sk": 25769848306
+      }
+    ],
+    "grafica": null,
+    "analisis": "Los tres clientes con mayor compra (excluyendo devoluciones) son:\n\n| customer_id | country | total ventas |\n|-------------|---------|--------------|\n| 64398 | España | 144 292,52 |\n| 41056 | Ecuador | 142 017,31 |\n| 89781 | Chile | 139 689,75 |\n\nSe sumó **total_amount** de `fact_sales` donde `is_return = false`, se agruparon por `customer_sk` y se unieron los datos de `dim_customer` para obtener el identificador y país.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.customer_id, c.country, SUM(f.total_amount) AS total_sales FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE GROUP BY c.customer_id, c.country ORDER BY total_sales DESC LIMIT 3",
+        "results": [],
+        "status": "error",
+        "error": "No se pudo ejecutar la consulta. Revisa el esquema y simplificala."
+      },
+      {
+        "sql": "SELECT f.customer_sk, SUM(f.total_amount) AS total_sales FROM public.fact_sales AS f WHERE f.is_return = FALSE GROUP BY f.customer_sk ORDER BY total_sales DESC LIMIT 3",
+        "results": [
+          {
+            "customer_sk": 25769828658,
+            "total_sales": 144292.52
+          },
+          {
+            "customer_sk": 63226,
+            "total_sales": 142017.31
+          },
+          {
+            "customer_sk": 25769848306,
+            "total_sales": 139689.75
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      },
+      {
+        "sql": "SELECT c.customer_id, c.country, c.customer_sk FROM public.dim_customer AS c WHERE c.customer_sk IN (25769828658, 63226, 25769848306)",
+        "results": [
+          {
+            "customer_id": 41056,
+            "country": "Ecuador",
+            "customer_sk": 63226
+          },
+          {
+            "customer_id": 64398,
+            "country": "España",
+            "customer_sk": 25769828658
+          },
+          {
+            "customer_id": 89781,
+            "country": "Chile",
+            "customer_sk": 25769848306
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

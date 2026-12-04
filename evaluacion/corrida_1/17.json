@@ -1,0 +1,67 @@
+{
+  "id": 17,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuál es el ingreso total por cada año disponible?",
+  "esperado": [
+    {
+      "year": 2024,
+      "sum": "1389491579.02"
+    },
+    {
+      "year": 2025,
+      "sum": "14636610764.70"
+    },
+    {
+      "year": 2026,
+      "sum": "13233021630.10"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es el ingreso total por cada año disponible?",
+    "fuentes_contexto": [
+      "ticket_promedio"
+    ],
+    "answer": "Ingresos totales (excluyendo devoluciones) por año:\n\n- **2024:** 1 389 491 579.02  \n- **2025:** 14 636 610 764.70  \n- **2026:** 13 233 021 630.10  \n\nLos valores provienen de la suma de `total_amount` en `fact_sales` donde `is_return = false`, agrupados por el año de la fecha asociada.",
+    "sql": "SELECT d.year, SUM(f.total_amount) AS ingreso_total FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year ORDER BY d.year",
+    "results": [
+      {
+        "year": 2024,
+        "ingreso_total": 1389491579.02
+      },
+      {
+        "year": 2025,
+        "ingreso_total": 14636610764.7
+      },
+      {
+        "year": 2026,
+        "ingreso_total": 13233021630.1
+      }
+    ],
+    "grafica": null,
+    "analisis": "Ingresos totales (excluyendo devoluciones) por año:\n\n- **2024:** 1 389 491 579.02  \n- **2025:** 14 636 610 764.70  \n- **2026:** 13 233 021 630.10  \n\nLos valores provienen de la suma de `total_amount` en `fact_sales` donde `is_return = false`, agrupados por el año de la fecha asociada.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT d.year, SUM(f.total_amount) AS ingreso_total FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year ORDER BY d.year",
+        "results": [
+          {
+            "year": 2024,
+            "ingreso_total": 1389491579.02
+          },
+          {
+            "year": 2025,
+            "ingreso_total": 14636610764.7
+          },
+          {
+            "year": 2026,
+            "ingreso_total": 13233021630.1
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

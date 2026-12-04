@@ -1,0 +1,40 @@
+{
+  "id": 4,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuántas devoluciones tuvimos en el último trimestre?",
+  "esperado": [
+    {
+      "count": 0
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántas devoluciones tuvimos en el último trimestre?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "En el último trimestre (julio‑septiembre 2026) no se registró ninguna fila con **is_return = true** en la tabla `fact_sales`. Por lo tanto, el número de devoluciones fue **0**.",
+    "sql": "SELECT COUNT(*) AS devoluciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = TRUE AND d.year = 2026 AND d.month BETWEEN 7 AND 9",
+    "results": [
+      {
+        "devoluciones": 0
+      }
+    ],
+    "grafica": null,
+    "analisis": "En el último trimestre (julio‑septiembre 2026) no se registró ninguna fila con **is_return = true** en la tabla `fact_sales`. Por lo tanto, el número de devoluciones fue **0**.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS devoluciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = TRUE AND d.year = 2026 AND d.month BETWEEN 7 AND 9",
+        "results": [
+          {
+            "devoluciones": 0
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

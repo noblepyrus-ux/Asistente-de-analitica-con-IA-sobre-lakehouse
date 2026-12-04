@@ -1,0 +1,43 @@
+{
+  "id": 3,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué país generó más ingresos este año?",
+  "esperado": [
+    {
+      "country": "Ecuador",
+      "ingreso": "1894580840.55"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué país generó más ingresos este año?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "El país que generó más ingresos en 2026 es **Ecuador**, con un total de **1 894 580 840,55** (suma de *total_amount* de todas las ventas no devueltas).",
+    "sql": "SELECT c.country, SUM(f.total_amount) AS ingresos FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = 2026 GROUP BY c.country ORDER BY ingresos DESC LIMIT 1",
+    "results": [
+      {
+        "country": "Ecuador",
+        "ingresos": 1894580840.55
+      }
+    ],
+    "grafica": null,
+    "analisis": "El país que generó más ingresos en 2026 es **Ecuador**, con un total de **1 894 580 840,55** (suma de *total_amount* de todas las ventas no devueltas).",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.country, SUM(f.total_amount) AS ingresos FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = 2026 GROUP BY c.country ORDER BY ingresos DESC LIMIT 1",
+        "results": [
+          {
+            "country": "Ecuador",
+            "ingresos": 1894580840.55
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": 19,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuál es la cantidad total de unidades vendidas por país?",
+  "esperado": [
+    {
+      "country": "Argentina",
+      "sum": "32787954"
+    },
+    {
+      "country": "Chile",
+      "sum": "32779506"
+    },
+    {
+      "country": "Colombia",
+      "sum": "32776212"
+    },
+    {
+      "country": "Ecuador",
+      "sum": "32852821"
+    },
+    {
+      "country": "España",
+      "sum": "32731892"
+    },
+    {
+      "country": "México",
+      "sum": "32797887"
+    },
+    {
+      "country": "Perú",
+      "sum": "32792815"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es la cantidad total de unidades vendidas por país?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "Cantidad total de unidades vendidas por país (excluyendo devoluciones):\n\n| País      | Unidades vendidas |\n|-----------|-------------------|\n| Ecuador   | 32 852 821 |\n| México    | 32 797 887 |\n| Perú      | 32 792 815 |\n| Argentina | 32 787 954 |\n| Chile     | 32 779 506 |\n| Colombia  | 32 776 212 |\n| España    | 32 731 892 |\n\nLos valores se obtuvieron sumando la columna **quantity** de **fact_sales** para filas donde **is_return = false**, y agrupando por el campo **country** de **dim_customer**. No hay más países en los datos consultados.",
+    "sql": "SELECT c.country, SUM(fs.quantity) AS total_units_sold FROM public.fact_sales AS fs JOIN public.dim_customer AS c ON fs.customer_sk = c.customer_sk WHERE fs.is_return = FALSE GROUP BY c.country ORDER BY total_units_sold DESC",
+    "results": [
+      {
+        "country": "Ecuador",
+        "total_units_sold": 32852821
+      },
+      {
+        "country": "México",
+        "total_units_sold": 32797887
+      },
+      {
+        "country": "Perú",
+        "total_units_sold": 32792815
+      },
+      {
+        "country": "Argentina",
+        "total_units_sold": 32787954
+      },
+      {
+        "country": "Chile",
+        "total_units_sold": 32779506
+      },
+      {
+        "country": "Colombia",
+        "total_units_sold": 32776212
+      },
+      {
+        "country": "España",
+        "total_units_sold": 32731892
+      }
+    ],
+    "grafica": null,
+    "analisis": "Cantidad total de unidades vendidas por país (excluyendo devoluciones):\n\n| País      | Unidades vendidas |\n|-----------|-------------------|\n| Ecuador   | 32 852 821 |\n| México    | 32 797 887 |\n| Perú      | 32 792 815 |\n| Argentina | 32 787 954 |\n| Chile     | 32 779 506 |\n| Colombia  | 32 776 212 |\n| España    | 32 731 892 |\n\nLos valores se obtuvieron sumando la columna **quantity** de **fact_sales** para filas donde **is_return = false**, y agrupando por el campo **country** de **dim_customer**. No hay más países en los datos consultados.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.country, SUM(fs.quantity) AS total_units_sold FROM public.fact_sales AS fs JOIN public.dim_customer AS c ON fs.customer_sk = c.customer_sk WHERE fs.is_return = FALSE GROUP BY c.country ORDER BY total_units_sold DESC",
+        "results": [
+          {
+            "country": "Ecuador",
+            "total_units_sold": 32852821
+          },
+          {
+            "country": "México",
+            "total_units_sold": 32797887
+          },
+          {
+            "country": "Perú",
+            "total_units_sold": 32792815
+          },
+          {
+            "country": "Argentina",
+            "total_units_sold": 32787954
+          },
+          {
+            "country": "Chile",
+            "total_units_sold": 32779506
+          },
+          {
+            "country": "Colombia",
+            "total_units_sold": 32776212
+          },
+          {
+            "country": "España",
+            "total_units_sold": 32731892
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

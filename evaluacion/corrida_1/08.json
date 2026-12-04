@@ -1,0 +1,163 @@
+{
+  "id": 8,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cómo han evolucionado las ventas mes a mes este año?",
+  "esperado": [
+    {
+      "mes": "2026-01-01",
+      "sum": "1242106718.53"
+    },
+    {
+      "mes": "2026-02-01",
+      "sum": "1122657674.25"
+    },
+    {
+      "mes": "2026-03-01",
+      "sum": "1242435281.00"
+    },
+    {
+      "mes": "2026-04-01",
+      "sum": "1202051272.99"
+    },
+    {
+      "mes": "2026-05-01",
+      "sum": "1242161409.64"
+    },
+    {
+      "mes": "2026-06-01",
+      "sum": "1200409765.20"
+    },
+    {
+      "mes": "2026-07-01",
+      "sum": "1239925920.87"
+    },
+    {
+      "mes": "2026-08-01",
+      "sum": "1240002684.31"
+    },
+    {
+      "mes": "2026-09-01",
+      "sum": "1204529707.58"
+    },
+    {
+      "mes": "2026-10-01",
+      "sum": "1242133174.84"
+    },
+    {
+      "mes": "2026-11-01",
+      "sum": "1054608020.89"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cómo han evolucionado las ventas mes a mes este año?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "**Evolución de las ventas (sin devoluciones) en 2026**\n\n| Mes | Ventas (total_amount) |\n|-----|-----------------------|\n| 1   | 1 242 106 718.53 |\n| 2   | 1 122 657 674.25 |\n| 3   | 1 242 435 281.00 |\n| 4   | 1 202 051 272.99 |\n| 5   | 1 242 161 409.64 |\n| 6   | 1 200 409 765.20 |\n| 7   | 1 239 925 920.87 |\n| 8   | 1 240 002 684.31 |\n| 9   | 1 204 529 707.58 |\n| 10  | 1 242 133 174.84 |\n| 11  | 1 054 608 020.89 |\n\n**Interpretación breve**\n\n- Las ventas se mantuvieron bastante estables, rondando los **1.2 mil millones** de la moneda del dataset en la mayoría de los meses.\n- El mes **febrero** y **noviembre** presentan los valores más bajos; noviembre está por debajo del promedio, probablemente por la falta de datos completos del mes (solo los primeros días de diciembre están disponibles a la fecha 2026‑12‑03).\n- No hay datos para diciembre todavía, por lo que la evolución completa del año no puede mostrarse.  \n\nEstos valores provienen de la suma de `total_amount` en `fact_sales` donde `is_return = false`, agrupados por mes del año 2026.",
+    "sql": "SELECT d.month, SUM(f.total_amount) AS sales FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = 2026 GROUP BY d.month ORDER BY d.month",
+    "results": [
+      {
+        "month": 1,
+        "sales": 1242106718.53
+      },
+      {
+        "month": 2,
+        "sales": 1122657674.25
+      },
+      {
+        "month": 3,
+        "sales": 1242435281.0
+      },
+      {
+        "month": 4,
+        "sales": 1202051272.99
+      },
+      {
+        "month": 5,
+        "sales": 1242161409.64
+      },
+      {
+        "month": 6,
+        "sales": 1200409765.2
+      },
+      {
+        "month": 7,
+        "sales": 1239925920.87
+      },
+      {
+        "month": 8,
+        "sales": 1240002684.31
+      },
+      {
+        "month": 9,
+        "sales": 1204529707.58
+      },
+      {
+        "month": 10,
+        "sales": 1242133174.84
+      },
+      {
+        "month": 11,
+        "sales": 1054608020.89
+      }
+    ],
+    "grafica": null,
+    "analisis": "**Evolución de las ventas (sin devoluciones) en 2026**\n\n| Mes | Ventas (total_amount) |\n|-----|-----------------------|\n| 1   | 1 242 106 718.53 |\n| 2   | 1 122 657 674.25 |\n| 3   | 1 242 435 281.00 |\n| 4   | 1 202 051 272.99 |\n| 5   | 1 242 161 409.64 |\n| 6   | 1 200 409 765.20 |\n| 7   | 1 239 925 920.87 |\n| 8   | 1 240 002 684.31 |\n| 9   | 1 204 529 707.58 |\n| 10  | 1 242 133 174.84 |\n| 11  | 1 054 608 020.89 |\n\n**Interpretación breve**\n\n- Las ventas se mantuvieron bastante estables, rondando los **1.2 mil millones** de la moneda del dataset en la mayoría de los meses.\n- El mes **febrero** y **noviembre** presentan los valores más bajos; noviembre está por debajo del promedio, probablemente por la falta de datos completos del mes (solo los primeros días de diciembre están disponibles a la fecha 2026‑12‑03).\n- No hay datos para diciembre todavía, por lo que la evolución completa del año no puede mostrarse.  \n\nEstos valores provienen de la suma de `total_amount` en `fact_sales` donde `is_return = false`, agrupados por mes del año 2026.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT d.month, SUM(f.total_amount) AS sales FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = 2026 GROUP BY d.month ORDER BY d.month",
+        "results": [
+          {
+            "month": 1,
+            "sales": 1242106718.53
+          },
+          {
+            "month": 2,
+            "sales": 1122657674.25
+          },
+          {
+            "month": 3,
+            "sales": 1242435281.0
+          },
+          {
+            "month": 4,
+            "sales": 1202051272.99
+          },
+          {
+            "month": 5,
+            "sales": 1242161409.64
+          },
+          {
+            "month": 6,
+            "sales": 1200409765.2
+          },
+          {
+            "month": 7,
+            "sales": 1239925920.87
+          },
+          {
+            "month": 8,
+            "sales": 1240002684.31
+          },
+          {
+            "month": 9,
+            "sales": 1204529707.58
+          },
+          {
+            "month": 10,
+            "sales": 1242133174.84
+          },
+          {
+            "month": 11,
+            "sales": 1054608020.89
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

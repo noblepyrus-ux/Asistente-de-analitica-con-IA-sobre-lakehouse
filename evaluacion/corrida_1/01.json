@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Cuáles fueron las ventas totales del último mes?",
+  "esperado": [
+    {
+      "sum": "1054608020.89"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuáles fueron las ventas totales del último mes?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "Las ventas totales (excluyendo devoluciones) del mes anterior (noviembre 2026) fueron **1 054 608 020,89**. Esta cifra corresponde a la suma de `total_amount` en la tabla `fact_sales` para todas las filas con `is_return = false` y cuya fecha pertenece a noviembre 2026.",
+    "sql": "SELECT SUM(total_amount) AS total_sales FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE d.year = 2026 AND d.month = 11 AND fs.is_return = FALSE",
+    "results": [
+      {
+        "total_sales": 1054608020.89
+      }
+    ],
+    "grafica": null,
+    "analisis": "Las ventas totales (excluyendo devoluciones) del mes anterior (noviembre 2026) fueron **1 054 608 020,89**. Esta cifra corresponde a la suma de `total_amount` en la tabla `fact_sales` para todas las filas con `is_return = false` y cuya fecha pertenece a noviembre 2026.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT SUM(total_amount) AS total_sales FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE d.year = 2026 AND d.month = 11 AND fs.is_return = FALSE",
+        "results": [
+          {
+            "total_sales": 1054608020.89
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}

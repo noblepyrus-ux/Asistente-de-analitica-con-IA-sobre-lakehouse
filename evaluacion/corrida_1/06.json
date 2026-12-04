@@ -1,0 +1,15 @@
+{
+  "id": 6,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué día de la semana se vende más?",
+  "esperado": [
+    {
+      "weekday": "Thursday",
+      "ventas": "4200783645.65"
+    }
+  ],
+  "http": 503,
+  "obtenido": {
+    "detail": "{\"detail\":\"El agente no pudo completar la consulta. Intenta de nuevo.\"}"
+  }
+}

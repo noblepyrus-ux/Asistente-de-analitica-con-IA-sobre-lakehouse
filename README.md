@@ -138,7 +138,7 @@ modelo y conexion SIMULADOS. No requieren claves ni realizan llamadas a AWS,
 Neon o Groq. No evalúan comprension semantica real ni calculan el porcentaje
 de acierto de las 20 preguntas.
 
-Consulta `VALIDACION.md` para los resultados y sus limites.
+Consulta [las evidencias y pruebas](VALIDACION.md) para los resultados y sus limites.
 
 ## Segundo avance: contexto, resultados y evaluación
 

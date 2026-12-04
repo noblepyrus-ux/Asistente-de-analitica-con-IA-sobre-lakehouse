@@ -1,0 +1,15 @@
+{
+  "id": 9,
+  "fecha": "2026-12-03",
+  "pregunta": "¿Qué producto tiene el mayor precio unitario promedio?",
+  "esperado": [
+    {
+      "description": "MOCHILA IMPERMEABLE NEGRA",
+      "precio": "127.5656750356798998"
+    }
+  ],
+  "http": 503,
+  "obtenido": {
+    "detail": "{\"detail\":\"El agente no pudo completar la consulta. Intenta de nuevo.\"}"
+  }
+}

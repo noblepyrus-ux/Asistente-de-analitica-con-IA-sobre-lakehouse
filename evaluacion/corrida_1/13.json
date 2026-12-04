@@ -1,0 +1,45 @@
+{
+  "id": 13,
+  "fecha": "2026-12-03",
+  "pregunta": "¿En qué mes se registró la mayor cantidad de transacciones?",
+  "esperado": [
+    {
+      "mes": "2025-08-01",
+      "facturas": 339109
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿En qué mes se registró la mayor cantidad de transacciones?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "El mes con mayor número de transacciones (excluyendo devoluciones) fue **diciembre de 2025**, con **425 340** transacciones registradas.",
+    "sql": "SELECT d.year, d.month, COUNT(*) AS transacciones FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year, d.month ORDER BY transacciones DESC LIMIT 1",
+    "results": [
+      {
+        "year": 2025,
+        "month": 12,
+        "transacciones": 425340
+      }
+    ],
+    "grafica": null,
+    "analisis": "El mes con mayor número de transacciones (excluyendo devoluciones) fue **diciembre de 2025**, con **425 340** transacciones registradas.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT d.year, d.month, COUNT(*) AS transacciones FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year, d.month ORDER BY transacciones DESC LIMIT 1",
+        "results": [
+          {
+            "year": 2025,
+            "month": 12,
+            "transacciones": 425340
+          }
+        ],
+        "truncated": false,
+        "status": "success"
+      }
+    ]
+  }
+}
