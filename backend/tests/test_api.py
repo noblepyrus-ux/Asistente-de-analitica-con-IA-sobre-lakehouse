@@ -42,3 +42,15 @@ def test_errors_are_sanitized(monkeypatch):
     response = client.post('/ask/', json={'question': 'ventas'})
     assert response.status_code == 503
     assert 'secret-token' not in response.text
+
+
+def test_frontend_questions_and_evaluation_endpoints():
+    assert client.get('/consultar').status_code == 200
+    assert 'Lakehouse IA' in client.get('/').text
+    assert client.get('/api/info').status_code == 200
+    q_resp = client.get('/questions')
+    assert q_resp.status_code == 200
+    assert len(q_resp.json()) == 20
+    ev_resp = client.get('/evaluation/summary')
+    assert ev_resp.status_code == 200
+    assert ev_resp.json()['total_preguntas'] == 20

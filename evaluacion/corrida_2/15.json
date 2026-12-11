@@ -1,0 +1,45 @@
+{
+  "id": 15,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuál es la venta más grande registrada en la historia?",
+  "esperado": [
+    {
+      "invoice": "INV-297279",
+      "importe": "125353.62"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es la venta más grande registrada en la historia?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos",
+      "ticket_promedio"
+    ],
+    "answer": "La venta más grande registrada (excluyendo devoluciones) corresponde a la factura **INV‑297279**, cuyo total es **125 353.62**.",
+    "sql": "SELECT invoice, SUM(total_amount) AS invoice_total FROM public.fact_sales WHERE is_return = FALSE GROUP BY invoice ORDER BY invoice_total DESC LIMIT 1",
+    "results": [
+      {
+        "invoice": "INV-297279",
+        "invoice_total": "125353.62"
+      }
+    ],
+    "grafica": null,
+    "analisis": "La venta más grande registrada (excluyendo devoluciones) corresponde a la factura **INV‑297279**, cuyo total es **125 353.62**.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT invoice, SUM(total_amount) AS invoice_total FROM public.fact_sales WHERE is_return = FALSE GROUP BY invoice ORDER BY invoice_total DESC LIMIT 1",
+        "results": [
+          {
+            "invoice": "INV-297279",
+            "invoice_total": "125353.62"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     DB_SCHEMA: str = "public"
     ALLOWED_TABLES: str = "dim_product,dim_customer,dim_date,fact_sales"
     MAX_ROWS: int = Field(default=100, ge=1, le=1000)
-    STATEMENT_TIMEOUT_MS: int = Field(default=5000, ge=100, le=30000)
-    MAX_AGENT_STEPS: int = Field(default=12, ge=4, le=24)
+    STATEMENT_TIMEOUT_MS: int = Field(default=30000, ge=100, le=60000)
+    MAX_AGENT_STEPS: int = Field(default=18, ge=4, le=30)
 
     @field_validator("DB_SCHEMA")
     @classmethod

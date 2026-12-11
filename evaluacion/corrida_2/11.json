@@ -1,0 +1,42 @@
+{
+  "id": 11,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Qué porcentaje de las ventas son devoluciones?",
+  "esperado": [
+    {
+      "round": "0.00"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué porcentaje de las ventas son devoluciones?",
+    "fuentes_contexto": [
+      "devoluciones_y_transacciones",
+      "productos_mas_vendidos"
+    ],
+    "answer": "El porcentaje de facturas que corresponden a devoluciones es **0 %**.  \n\nSe calculó con la fórmula indicada:\n\n```sql\nROUND(\n    100.0 * COUNT(DISTINCT invoice) FILTER (WHERE is_return = true) /\n    NULLIF(COUNT(DISTINCT invoice), 0),\n2) AS porcentaje_devoluciones\n```\n\nEl resultado muestra que, en el conjunto de datos disponible, no hay facturas marcadas como devolución (`is_return = true`). Por lo tanto, las devoluciones representan el 0 % del total de ventas.",
+    "sql": "SELECT ROUND(CAST(100.0 * COUNT(DISTINCT invoice) FILTER(WHERE is_return = TRUE) / NULLIF(COUNT(DISTINCT invoice), 0) AS DECIMAL), 2) AS porcentaje_devoluciones FROM public.fact_sales",
+    "results": [
+      {
+        "porcentaje_devoluciones": "0.00"
+      }
+    ],
+    "grafica": null,
+    "analisis": "El porcentaje de facturas que corresponden a devoluciones es **0 %**.  \n\nSe calculó con la fórmula indicada:\n\n```sql\nROUND(\n    100.0 * COUNT(DISTINCT invoice) FILTER (WHERE is_return = true) /\n    NULLIF(COUNT(DISTINCT invoice), 0),\n2) AS porcentaje_devoluciones\n```\n\nEl resultado muestra que, en el conjunto de datos disponible, no hay facturas marcadas como devolución (`is_return = true`). Por lo tanto, las devoluciones representan el 0 % del total de ventas.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT ROUND(CAST(100.0 * COUNT(DISTINCT invoice) FILTER(WHERE is_return = TRUE) / NULLIF(COUNT(DISTINCT invoice), 0) AS DECIMAL), 2) AS porcentaje_devoluciones FROM public.fact_sales",
+        "results": [
+          {
+            "porcentaje_devoluciones": "0.00"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

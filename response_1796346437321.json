@@ -1,0 +1,38 @@
+{
+  "question": "cuants unidad vendimos del tecldo mecanico rgb sin devolusiones",
+  "fuentes_contexto": [
+    "productos_mas_vendidos"
+  ],
+  "answer": "Vendimos **22 975 471 unidades** del producto “TECLADO MECÁNICO RGB”, excluyendo todas las devoluciones.",
+  "sql": "SELECT SUM(quantity) AS total_units FROM public.fact_sales WHERE product_sk = 5 AND is_return = FALSE",
+  "results": [
+    {
+      "total_units": 22975471
+    }
+  ],
+  "truncated": false,
+  "status": "success",
+  "queries": [
+    {
+      "sql": "SELECT product_sk, description FROM public.dim_product WHERE LOWER(description) LIKE '%teclado mecanico rgb%'",
+      "results": [
+        {
+          "product_sk": 5,
+          "description": "TECLADO MECANICO RGB"
+        }
+      ],
+      "truncated": false,
+      "status": "success"
+    },
+    {
+      "sql": "SELECT SUM(quantity) AS total_units FROM public.fact_sales WHERE product_sk = 5 AND is_return = FALSE",
+      "results": [
+        {
+          "total_units": 22975471
+        }
+      ],
+      "truncated": false,
+      "status": "success"
+    }
+  ]
+}

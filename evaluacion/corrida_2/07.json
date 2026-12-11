@@ -1,0 +1,106 @@
+{
+  "id": 7,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuáles son los 3 clientes que más han comprado?",
+  "esperado": [
+    {
+      "customer_id": 5876,
+      "compras": "494619.82"
+    },
+    {
+      "customer_id": 8968,
+      "compras": "488528.78"
+    },
+    {
+      "customer_id": 10933,
+      "compras": "481170.72"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuáles son los 3 clientes que más han comprado?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos",
+      "clientes_y_paises"
+    ],
+    "answer": "Los tres clientes que más han comprado (sumando **total_amount** de todas sus facturas y excluyendo devoluciones) son:\n\n| Rank | customer_id | Total gastado |\n|------|-------------|---------------|\n| 1 | 5876 | 494 619.82 |\n| 2 | 8968 | 488 528.78 |\n| 3 | 10933 | 481 170.72 |\n\nEstos valores provienen de la suma de `total_amount` en `fact_sales` (con `is_return = false`) agrupados por `customer_id`.",
+    "sql": "SELECT c.customer_id, SUM(f.total_amount) AS total_spent FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE GROUP BY c.customer_id ORDER BY total_spent DESC LIMIT 3",
+    "results": [
+      {
+        "customer_id": 5876,
+        "total_spent": "494619.82"
+      },
+      {
+        "customer_id": 8968,
+        "total_spent": "488528.78"
+      },
+      {
+        "customer_id": 10933,
+        "total_spent": "481170.72"
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "orientation": "h",
+          "x": [
+            494619.82,
+            488528.78,
+            481170.72
+          ],
+          "y": [
+            "Cliente 5876",
+            "Cliente 8968",
+            "Cliente 10933"
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "yaxis": {
+          "autorange": "reversed",
+          "automargin": true
+        },
+        "title": {
+          "text": "Total spent por cliente"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Total spent"
+          }
+        },
+        "meta": {
+          "chart_kind": "ranking",
+          "metric": "total_spent",
+          "entity": "clientes"
+        }
+      }
+    },
+    "analisis": "Entre los 3 clientes mostrados, Cliente 5876 encabeza la lista con 494.619,82 (33.8% del total mostrado). Supera a Cliente 8968 por 6.091,04. El menor registro corresponde a Cliente 10933 con 481.170,72.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.customer_id, SUM(f.total_amount) AS total_spent FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE GROUP BY c.customer_id ORDER BY total_spent DESC LIMIT 3",
+        "results": [
+          {
+            "customer_id": 5876,
+            "total_spent": "494619.82"
+          },
+          {
+            "customer_id": 8968,
+            "total_spent": "488528.78"
+          },
+          {
+            "customer_id": 10933,
+            "total_spent": "481170.72"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

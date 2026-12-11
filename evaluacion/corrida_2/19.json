@@ -1,0 +1,162 @@
+{
+  "id": 19,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuál es la cantidad total de unidades vendidas por país?",
+  "esperado": [
+    {
+      "country": "Argentina",
+      "sum": "32787954"
+    },
+    {
+      "country": "Chile",
+      "sum": "32779506"
+    },
+    {
+      "country": "Colombia",
+      "sum": "32776212"
+    },
+    {
+      "country": "Ecuador",
+      "sum": "32852821"
+    },
+    {
+      "country": "España",
+      "sum": "32731892"
+    },
+    {
+      "country": "México",
+      "sum": "32797887"
+    },
+    {
+      "country": "Perú",
+      "sum": "32792815"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es la cantidad total de unidades vendidas por país?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos",
+      "devoluciones_y_transacciones"
+    ],
+    "answer": "**Cantidad total de unidades vendidas por país (excluyendo devoluciones)**  \n\n| País      | Unidades vendidas |\n|-----------|-------------------|\n| Ecuador   | 32 852 821 |\n| México    | 32 797 887 |\n| Perú      | 32 792 815 |\n| Argentina | 32 787 954 |\n| Chile     | 32 779 506 |\n| Colombia  | 32 776 212 |\n| España    | 32 731 892 |\n\n*Se sumó la columna **quantity** de `fact_sales` filtrando `is_return = false` y se agrupó por el campo **country** de `dim_customer`. Los resultados están ordenados de mayor a menor cantidad de unidades.*",
+    "sql": "SELECT c.country, SUM(f.quantity) AS total_units FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE GROUP BY c.country ORDER BY total_units DESC",
+    "results": [
+      {
+        "country": "Ecuador",
+        "total_units": "32852821"
+      },
+      {
+        "country": "México",
+        "total_units": "32797887"
+      },
+      {
+        "country": "Perú",
+        "total_units": "32792815"
+      },
+      {
+        "country": "Argentina",
+        "total_units": "32787954"
+      },
+      {
+        "country": "Chile",
+        "total_units": "32779506"
+      },
+      {
+        "country": "Colombia",
+        "total_units": "32776212"
+      },
+      {
+        "country": "España",
+        "total_units": "32731892"
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "orientation": "h",
+          "x": [
+            32852821.0,
+            32797887.0,
+            32792815.0,
+            32787954.0,
+            32779506.0,
+            32776212.0,
+            32731892.0
+          ],
+          "y": [
+            "Ecuador",
+            "México",
+            "Perú",
+            "Argentina",
+            "Chile",
+            "Colombia",
+            "España"
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "yaxis": {
+          "autorange": "reversed",
+          "automargin": true
+        },
+        "title": {
+          "text": "Unidades por país"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Unidades"
+          }
+        },
+        "meta": {
+          "chart_kind": "ranking",
+          "metric": "total_units",
+          "entity": "países"
+        }
+      }
+    },
+    "analisis": "Entre los 7 países mostrados, Ecuador encabeza la lista con 32.852.821 unidades (14.3% del total mostrado). Supera a México por 54.934 unidades. El menor registro corresponde a España con 32.731.892 unidades.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.country, SUM(f.quantity) AS total_units FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE GROUP BY c.country ORDER BY total_units DESC",
+        "results": [
+          {
+            "country": "Ecuador",
+            "total_units": "32852821"
+          },
+          {
+            "country": "México",
+            "total_units": "32797887"
+          },
+          {
+            "country": "Perú",
+            "total_units": "32792815"
+          },
+          {
+            "country": "Argentina",
+            "total_units": "32787954"
+          },
+          {
+            "country": "Chile",
+            "total_units": "32779506"
+          },
+          {
+            "country": "Colombia",
+            "total_units": "32776212"
+          },
+          {
+            "country": "España",
+            "total_units": "32731892"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

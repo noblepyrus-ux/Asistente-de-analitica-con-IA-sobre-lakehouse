@@ -1,0 +1,42 @@
+{
+  "id": 14,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuántos clientes únicos han comprado en el último año?",
+  "esperado": [
+    {
+      "count": 99000
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántos clientes únicos han comprado en el último año?",
+    "fuentes_contexto": [
+      "clientes_y_paises",
+      "productos_mas_vendidos"
+    ],
+    "answer": "En el último año (desde el 1 de enero de 2025 hasta el 31 de diciembre de 2025) hubo **99 000 clientes únicos** que realizaron compras (excluyendo devoluciones).",
+    "sql": "SELECT COUNT(DISTINCT c.customer_id) AS unique_customers FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE AND d.date >= DATE_TRUNC('YEAR', CURRENT_DATE) - INTERVAL '1 YEAR' AND d.date < DATE_TRUNC('YEAR', CURRENT_DATE)",
+    "results": [
+      {
+        "unique_customers": 99000
+      }
+    ],
+    "grafica": null,
+    "analisis": "En el último año (desde el 1 de enero de 2025 hasta el 31 de diciembre de 2025) hubo **99 000 clientes únicos** que realizaron compras (excluyendo devoluciones).",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT COUNT(DISTINCT c.customer_id) AS unique_customers FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk WHERE f.is_return = FALSE AND d.date >= DATE_TRUNC('YEAR', CURRENT_DATE) - INTERVAL '1 YEAR' AND d.date < DATE_TRUNC('YEAR', CURRENT_DATE)",
+        "results": [
+          {
+            "unique_customers": 99000
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

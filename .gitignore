@@ -17,5 +17,4 @@ Thumbs.db
 .pytest_cache/
 .env.*
 !.env.example
-/env.txt
-/response_*.json
+env.txt

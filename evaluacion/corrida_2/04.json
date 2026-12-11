@@ -1,0 +1,42 @@
+{
+  "id": 4,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuántas devoluciones tuvimos en el último trimestre?",
+  "esperado": [
+    {
+      "count": 0
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántas devoluciones tuvimos en el último trimestre?",
+    "fuentes_contexto": [
+      "devoluciones_y_transacciones",
+      "periodos_temporales"
+    ],
+    "answer": "En el último trimestre (del 1 octubre 2026 al 30 septiembre 2026) no se registró ninguna factura marcada como devolución (`is_return = true`). Por lo tanto, el número de devoluciones es **0**.",
+    "sql": "SELECT COUNT(DISTINCT fs.invoice) AS devoluciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = TRUE AND d.date >= DATE_TRUNC('QUARTER', CURRENT_DATE) - INTERVAL '3 MONTHS' AND d.date < DATE_TRUNC('QUARTER', CURRENT_DATE)",
+    "results": [
+      {
+        "devoluciones": 0
+      }
+    ],
+    "grafica": null,
+    "analisis": "En el último trimestre (del 1 octubre 2026 al 30 septiembre 2026) no se registró ninguna factura marcada como devolución (`is_return = true`). Por lo tanto, el número de devoluciones es **0**.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT COUNT(DISTINCT fs.invoice) AS devoluciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = TRUE AND d.date >= DATE_TRUNC('QUARTER', CURRENT_DATE) - INTERVAL '3 MONTHS' AND d.date < DATE_TRUNC('QUARTER', CURRENT_DATE)",
+        "results": [
+          {
+            "devoluciones": 0
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

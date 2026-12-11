@@ -1,0 +1,162 @@
+{
+  "id": 16,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Qué países tienen más de 1000 transacciones?",
+  "esperado": [
+    {
+      "country": "Argentina",
+      "facturas": 715873
+    },
+    {
+      "country": "Chile",
+      "facturas": 715862
+    },
+    {
+      "country": "Colombia",
+      "facturas": 715800
+    },
+    {
+      "country": "Ecuador",
+      "facturas": 716483
+    },
+    {
+      "country": "España",
+      "facturas": 715893
+    },
+    {
+      "country": "México",
+      "facturas": 716404
+    },
+    {
+      "country": "Perú",
+      "facturas": 715767
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué países tienen más de 1000 transacciones?",
+    "fuentes_contexto": [
+      "devoluciones_y_transacciones",
+      "clientes_y_paises"
+    ],
+    "answer": "Los países con más de 1 000 transacciones (contando facturas distintas) son:\n\n| País      | Transacciones |\n|-----------|---------------|\n| Ecuador   | 716 483 |\n| México    | 716 404 |\n| España    | 715 893 |\n| Argentina | 715 873 |\n| Chile     | 715 862 |\n| Colombia  | 715 800 |\n| Perú      | 715 767 |\n\nSe contó **COUNT(DISTINCT invoice)** por país, usando la relación entre `fact_sales` y `dim_customer`. Todos superan ampliamente el umbral de 1 000 transacciones.",
+    "sql": "SELECT c.country, COUNT(DISTINCT f.invoice) AS transacciones FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk GROUP BY c.country HAVING COUNT(DISTINCT f.invoice) > 1000 ORDER BY transacciones DESC",
+    "results": [
+      {
+        "country": "Ecuador",
+        "transacciones": 716483
+      },
+      {
+        "country": "México",
+        "transacciones": 716404
+      },
+      {
+        "country": "España",
+        "transacciones": 715893
+      },
+      {
+        "country": "Argentina",
+        "transacciones": 715873
+      },
+      {
+        "country": "Chile",
+        "transacciones": 715862
+      },
+      {
+        "country": "Colombia",
+        "transacciones": 715800
+      },
+      {
+        "country": "Perú",
+        "transacciones": 715767
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "orientation": "h",
+          "x": [
+            716483.0,
+            716404.0,
+            715893.0,
+            715873.0,
+            715862.0,
+            715800.0,
+            715767.0
+          ],
+          "y": [
+            "Ecuador",
+            "México",
+            "España",
+            "Argentina",
+            "Chile",
+            "Colombia",
+            "Perú"
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "yaxis": {
+          "autorange": "reversed",
+          "automargin": true
+        },
+        "title": {
+          "text": "Transacciones (facturas) por país"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Transacciones (facturas)"
+          }
+        },
+        "meta": {
+          "chart_kind": "ranking",
+          "metric": "transacciones",
+          "entity": "países"
+        }
+      }
+    },
+    "analisis": "Entre los 7 países mostrados, Ecuador encabeza la lista con 716.483 facturas (14.3% del total mostrado). Supera a México por 79 facturas. El menor registro corresponde a Perú con 715.767 facturas.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT c.country, COUNT(DISTINCT f.invoice) AS transacciones FROM public.fact_sales AS f JOIN public.dim_customer AS c ON f.customer_sk = c.customer_sk GROUP BY c.country HAVING COUNT(DISTINCT f.invoice) > 1000 ORDER BY transacciones DESC",
+        "results": [
+          {
+            "country": "Ecuador",
+            "transacciones": 716483
+          },
+          {
+            "country": "México",
+            "transacciones": 716404
+          },
+          {
+            "country": "España",
+            "transacciones": 715893
+          },
+          {
+            "country": "Argentina",
+            "transacciones": 715873
+          },
+          {
+            "country": "Chile",
+            "transacciones": 715862
+          },
+          {
+            "country": "Colombia",
+            "transacciones": 715800
+          },
+          {
+            "country": "Perú",
+            "transacciones": 715767
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}
