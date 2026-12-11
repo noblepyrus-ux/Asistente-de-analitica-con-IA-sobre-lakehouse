@@ -1,0 +1,143 @@
+{
+  "id": 2,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuál es el top 5 de productos más vendidos?",
+  "esperado": [
+    {
+      "description": "SET DE BOLIGRAFOS PREMIUM",
+      "unidades": "22988238"
+    },
+    {
+      "description": "AGENDA PLANIFICADORA 2026",
+      "unidades": "22975929"
+    },
+    {
+      "description": "TECLADO MECANICO RGB",
+      "unidades": "22975471"
+    },
+    {
+      "description": "TAZA DE CERAMICA BLANCA",
+      "unidades": "22966273"
+    },
+    {
+      "description": "AUDIFONOS INALAMBRICOS",
+      "unidades": "22963750"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es el top 5 de productos más vendidos?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "**Top 5 de productos más vendidos (unidades, excluyendo devoluciones)**  \n\n| Posición | product_sk | Descripción                     | Unidades vendidas |\n|----------|------------|--------------------------------|-------------------|\n| 1        | 9          | SET DE BOLIGRAFOS PREMIUM       | 22 988 238 |\n| 2        | 4          | AGENDA PLANIFICADORA 2026       | 22 975 929 |\n| 3        | 5          | TECLADO MECANICO RGB            | 22 975 471 |\n| 4        | 8          | TAZA DE CERÁMICA BLANCA          | 22 966 273 |\n| 5        | 3          | AUDÍFONOS INALÁMBRICOS          | 22 963 750 |\n\nLos valores se obtuvieron sumando la columna **quantity** en `fact_sales` para cada producto, filtrando solo filas donde `is_return = false`, y ordenando de mayor a menor. No se incluyeron devoluciones.",
+    "sql": "SELECT p.product_sk, p.description, SUM(f.quantity) AS units_sold FROM public.fact_sales AS f JOIN public.dim_product AS p ON f.product_sk = p.product_sk WHERE f.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY units_sold DESC LIMIT 5",
+    "results": [
+      {
+        "product_sk": 9,
+        "description": "SET DE BOLIGRAFOS PREMIUM",
+        "units_sold": "22988238"
+      },
+      {
+        "product_sk": 4,
+        "description": "AGENDA PLANIFICADORA 2026",
+        "units_sold": "22975929"
+      },
+      {
+        "product_sk": 5,
+        "description": "TECLADO MECANICO RGB",
+        "units_sold": "22975471"
+      },
+      {
+        "product_sk": 8,
+        "description": "TAZA DE CERAMICA BLANCA",
+        "units_sold": "22966273"
+      },
+      {
+        "product_sk": 3,
+        "description": "AUDIFONOS INALAMBRICOS",
+        "units_sold": "22963750"
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "orientation": "h",
+          "x": [
+            22988238.0,
+            22975929.0,
+            22975471.0,
+            22966273.0,
+            22963750.0
+          ],
+          "y": [
+            "SET DE BOLIGRAFOS PREMIUM",
+            "AGENDA PLANIFICADORA 2026",
+            "TECLADO MECANICO RGB",
+            "TAZA DE CERAMICA BLANCA",
+            "AUDIFONOS INALAMBRICOS"
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "yaxis": {
+          "autorange": "reversed",
+          "automargin": true
+        },
+        "title": {
+          "text": "Unidades por producto"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Unidades"
+          }
+        },
+        "meta": {
+          "chart_kind": "ranking",
+          "metric": "units_sold",
+          "entity": "productos"
+        }
+      }
+    },
+    "analisis": "Entre los 5 productos mostrados, SET DE BOLIGRAFOS PREMIUM encabeza la lista con 22.988.238 unidades. Supera a AGENDA PLANIFICADORA 2026 por 12.309 unidades.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT p.product_sk, p.description, SUM(f.quantity) AS units_sold FROM public.fact_sales AS f JOIN public.dim_product AS p ON f.product_sk = p.product_sk WHERE f.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY units_sold DESC LIMIT 5",
+        "results": [
+          {
+            "product_sk": 9,
+            "description": "SET DE BOLIGRAFOS PREMIUM",
+            "units_sold": "22988238"
+          },
+          {
+            "product_sk": 4,
+            "description": "AGENDA PLANIFICADORA 2026",
+            "units_sold": "22975929"
+          },
+          {
+            "product_sk": 5,
+            "description": "TECLADO MECANICO RGB",
+            "units_sold": "22975471"
+          },
+          {
+            "product_sk": 8,
+            "description": "TAZA DE CERAMICA BLANCA",
+            "units_sold": "22966273"
+          },
+          {
+            "product_sk": 3,
+            "description": "AUDIFONOS INALAMBRICOS",
+            "units_sold": "22963750"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

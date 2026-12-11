@@ -1,0 +1,42 @@
+{
+  "id": 1,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuáles fueron las ventas totales del último mes?",
+  "esperado": [
+    {
+      "sum": "1054608020.89"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuáles fueron las ventas totales del último mes?",
+    "fuentes_contexto": [
+      "periodos_temporales",
+      "productos_mas_vendidos"
+    ],
+    "answer": "Las ventas totales (excluyendo devoluciones) del último mes fueron **1 054 608 020.89**.",
+    "sql": "SELECT SUM(f.total_amount) AS total_ventas FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.date >= DATE_TRUNC('MONTH', CURRENT_DATE) - INTERVAL '1 MONTH' AND d.date < DATE_TRUNC('MONTH', CURRENT_DATE)",
+    "results": [
+      {
+        "total_ventas": "1054608020.89"
+      }
+    ],
+    "grafica": null,
+    "analisis": "Las ventas totales (excluyendo devoluciones) del último mes fueron **1 054 608 020.89**.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT SUM(f.total_amount) AS total_ventas FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.date >= DATE_TRUNC('MONTH', CURRENT_DATE) - INTERVAL '1 MONTH' AND d.date < DATE_TRUNC('MONTH', CURRENT_DATE)",
+        "results": [
+          {
+            "total_ventas": "1054608020.89"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

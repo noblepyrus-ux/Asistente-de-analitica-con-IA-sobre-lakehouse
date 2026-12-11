@@ -1,0 +1,105 @@
+{
+  "id": 17,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuál es el ingreso total por cada año disponible?",
+  "esperado": [
+    {
+      "year": 2024,
+      "sum": "1389491579.02"
+    },
+    {
+      "year": 2025,
+      "sum": "14636610764.70"
+    },
+    {
+      "year": 2026,
+      "sum": "13233021630.10"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es el ingreso total por cada año disponible?",
+    "fuentes_contexto": [
+      "ticket_promedio"
+    ],
+    "answer": "Ingresos totales (excluyendo devoluciones) por año:\n\n| Año | Ingreso total |\n|-----|---------------|\n| 2024 | 1 389 491 579.02 |\n| 2025 | 14 636 610 764.70 |\n| 2026 | 13 233 021 630.10 |\n\nLos valores se obtuvieron sumando **total_amount** de `fact_sales` donde `is_return = false` y agrupando por el año correspondiente en `dim_date`.",
+    "sql": "SELECT d.year, SUM(f.total_amount) AS ingreso_total FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year ORDER BY d.year",
+    "results": [
+      {
+        "year": 2024,
+        "ingreso_total": "1389491579.02"
+      },
+      {
+        "year": 2025,
+        "ingreso_total": "14636610764.70"
+      },
+      {
+        "year": 2026,
+        "ingreso_total": "13233021630.10"
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "x": [
+            "2024",
+            "2025",
+            "2026"
+          ],
+          "y": [
+            1389491579.02,
+            14636610764.7,
+            13233021630.1
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "title": {
+          "text": "Ingresos por año"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Año"
+          }
+        },
+        "yaxis": {
+          "title": {
+            "text": "Ingresos"
+          }
+        },
+        "meta": {
+          "chart_kind": "timeseries",
+          "metric": "ingreso_total",
+          "entity": "años"
+        }
+      }
+    },
+    "analisis": "En los 3 años analizados, el total acumulado asciende a 29.259.123.973,82 de importe total (promedio de 9.753.041.324,61 por periodo). El punto máximo se registró en 2025 (14.636.610.764,70 de importe total) y el mínimo en 2024 (1.389.491.579,02 de importe total). Entre 2024 y 2026 se observa un incremento de 852.36%.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT d.year, SUM(f.total_amount) AS ingreso_total FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.year ORDER BY d.year",
+        "results": [
+          {
+            "year": 2024,
+            "ingreso_total": "1389491579.02"
+          },
+          {
+            "year": 2025,
+            "ingreso_total": "14636610764.70"
+          },
+          {
+            "year": 2026,
+            "ingreso_total": "13233021630.10"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

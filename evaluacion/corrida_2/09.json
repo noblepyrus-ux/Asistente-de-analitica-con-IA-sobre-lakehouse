@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Qué producto tiene el mayor precio unitario promedio?",
+  "esperado": [
+    {
+      "description": "MOCHILA IMPERMEABLE NEGRA",
+      "precio": "127.5656750356798998"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué producto tiene el mayor precio unitario promedio?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos",
+      "ticket_promedio"
+    ],
+    "answer": "El producto con el mayor precio unitario promedio es **“MOCHILA IMPERMEABLE NEGRA”** (product_sk = 2), con un promedio de **≈ 127.57** por unidad. Este cálculo se obtuvo tomando todas las filas de `fact_sales` donde `is_return = false`, agrupando por producto y calculando `AVG(unit_price)`, luego ordenando de mayor a menor y quedándonos con el primero.",
+    "sql": "SELECT p.product_sk, p.description, AVG(f.unit_price) AS avg_price FROM public.fact_sales AS f JOIN public.dim_product AS p ON f.product_sk = p.product_sk WHERE f.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY avg_price DESC LIMIT 1",
+    "results": [
+      {
+        "product_sk": 2,
+        "description": "MOCHILA IMPERMEABLE NEGRA",
+        "avg_price": "127.5656750356798998"
+      }
+    ],
+    "grafica": null,
+    "analisis": "El producto con el mayor precio unitario promedio es **“MOCHILA IMPERMEABLE NEGRA”** (product_sk = 2), con un promedio de **≈ 127.57** por unidad. Este cálculo se obtuvo tomando todas las filas de `fact_sales` donde `is_return = false`, agrupando por producto y calculando `AVG(unit_price)`, luego ordenando de mayor a menor y quedándonos con el primero.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT p.product_sk, p.description, AVG(f.unit_price) AS avg_price FROM public.fact_sales AS f JOIN public.dim_product AS p ON f.product_sk = p.product_sk WHERE f.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY avg_price DESC LIMIT 1",
+        "results": [
+          {
+            "product_sk": 2,
+            "description": "MOCHILA IMPERMEABLE NEGRA",
+            "avg_price": "127.5656750356798998"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

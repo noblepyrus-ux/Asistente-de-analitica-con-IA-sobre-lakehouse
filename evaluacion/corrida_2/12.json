@@ -1,0 +1,223 @@
+{
+  "id": 12,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuáles son los 10 productos menos vendidos?",
+  "esperado": [
+    {
+      "description": "MOCHILA IMPERMEABLE NEGRA",
+      "unidades": "22882729"
+    },
+    {
+      "description": "BOTELLA DE AGUA TERMICA",
+      "unidades": "22930611"
+    },
+    {
+      "description": "SOPORTE ERGONOMICO PARA LAPTOP",
+      "unidades": "22932197"
+    },
+    {
+      "description": "CUADERNO DE NOTAS RETRO",
+      "unidades": "22949561"
+    },
+    {
+      "description": "LAMPARA LED DE ESCRITORIO",
+      "unidades": "22954328"
+    },
+    {
+      "description": "AUDIFONOS INALAMBRICOS",
+      "unidades": "22963750"
+    },
+    {
+      "description": "TAZA DE CERAMICA BLANCA",
+      "unidades": "22966273"
+    },
+    {
+      "description": "TECLADO MECANICO RGB",
+      "unidades": "22975471"
+    },
+    {
+      "description": "AGENDA PLANIFICADORA 2026",
+      "unidades": "22975929"
+    },
+    {
+      "description": "SET DE BOLIGRAFOS PREMIUM",
+      "unidades": "22988238"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuáles son los 10 productos menos vendidos?",
+    "fuentes_contexto": [
+      "productos_mas_vendidos"
+    ],
+    "answer": "Los 10 productos con menor número de unidades vendidas (excluyendo devoluciones) son:\n\n| Rank | product_sk | Descripción                              | Unidades vendidas |\n|------|------------|------------------------------------------|-------------------|\n| 1    | 2          | MOCHILA IMPERMEABLE NEGRA                | 22 882 729 |\n| 2    | 0          | BOTELLA DE AGUA TERMICA                  | 22 930 611 |\n| 3    | 6          | SOPORTE ERGONÓMICO PARA LAPTOP           | 22 932 197 |\n| 4    | 1          | CUADERNO DE NOTAS RETRO                  | 22 949 561 |\n| 5    | 7          | LÁMPARA LED DE ESCRITORIO                | 22 954 328 |\n| 6    | 3          | AUDÍFONOS INALÁMBRICOS                   | 22 963 750 |\n| 7    | 8          | TAZA DE CERÁMICA BLANCA                  | 22 966 273 |\n| 8    | 5          | TECLADO MECÁNICO RGB                     | 22 975 471 |\n| 9    | 4          | AGENDA PLANIFICADORA 2026                | 22 975 929 |\n| 10   | 9          | SET DE BOLÍGRAFOS PREMIUM                | 22 988 238 |\n\n**Interpretación:**  \n- La consulta sumó la columna **quantity** de la tabla **fact_sales**, filtrando solo las filas donde **is_return = false** (ventas netas).  \n- Luego se agruparon los resultados por **product_sk** y se unió con **dim_product** para obtener la descripción del producto.  \n- Finalmente se ordenó de forma ascendente por la suma de unidades y se limitó a los 10 primeros registros.  \n\nEstos son los productos con menor volumen de ventas en la base de datos actual.",
+    "sql": "SELECT p.product_sk, p.description, SUM(fs.quantity) AS total_units FROM public.fact_sales AS fs JOIN public.dim_product AS p ON fs.product_sk = p.product_sk WHERE fs.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY total_units ASC LIMIT 10",
+    "results": [
+      {
+        "product_sk": 2,
+        "description": "MOCHILA IMPERMEABLE NEGRA",
+        "total_units": "22882729"
+      },
+      {
+        "product_sk": 0,
+        "description": "BOTELLA DE AGUA TERMICA",
+        "total_units": "22930611"
+      },
+      {
+        "product_sk": 6,
+        "description": "SOPORTE ERGONOMICO PARA LAPTOP",
+        "total_units": "22932197"
+      },
+      {
+        "product_sk": 1,
+        "description": "CUADERNO DE NOTAS RETRO",
+        "total_units": "22949561"
+      },
+      {
+        "product_sk": 7,
+        "description": "LAMPARA LED DE ESCRITORIO",
+        "total_units": "22954328"
+      },
+      {
+        "product_sk": 3,
+        "description": "AUDIFONOS INALAMBRICOS",
+        "total_units": "22963750"
+      },
+      {
+        "product_sk": 8,
+        "description": "TAZA DE CERAMICA BLANCA",
+        "total_units": "22966273"
+      },
+      {
+        "product_sk": 5,
+        "description": "TECLADO MECANICO RGB",
+        "total_units": "22975471"
+      },
+      {
+        "product_sk": 4,
+        "description": "AGENDA PLANIFICADORA 2026",
+        "total_units": "22975929"
+      },
+      {
+        "product_sk": 9,
+        "description": "SET DE BOLIGRAFOS PREMIUM",
+        "total_units": "22988238"
+      }
+    ],
+    "grafica": {
+      "data": [
+        {
+          "orientation": "h",
+          "x": [
+            22882729.0,
+            22930611.0,
+            22932197.0,
+            22949561.0,
+            22954328.0,
+            22963750.0,
+            22966273.0,
+            22975471.0,
+            22975929.0,
+            22988238.0
+          ],
+          "y": [
+            "MOCHILA IMPERMEABLE NEGRA",
+            "BOTELLA DE AGUA TERMICA",
+            "SOPORTE ERGONOMICO PARA LAPTOP",
+            "CUADERNO DE NOTAS RETRO",
+            "LAMPARA LED DE ESCRITORIO",
+            "AUDIFONOS INALAMBRICOS",
+            "TAZA DE CERAMICA BLANCA",
+            "TECLADO MECANICO RGB",
+            "AGENDA PLANIFICADORA 2026",
+            "SET DE BOLIGRAFOS PREMIUM"
+          ],
+          "type": "bar"
+        }
+      ],
+      "layout": {
+        "template": {},
+        "yaxis": {
+          "autorange": "reversed",
+          "automargin": true
+        },
+        "title": {
+          "text": "Unidades por producto"
+        },
+        "xaxis": {
+          "title": {
+            "text": "Unidades"
+          }
+        },
+        "meta": {
+          "chart_kind": "ranking",
+          "metric": "total_units",
+          "entity": "productos"
+        }
+      }
+    },
+    "analisis": "Entre los 10 productos mostrados, SET DE BOLIGRAFOS PREMIUM encabeza la lista con 22.988.238 unidades. Supera a AGENDA PLANIFICADORA 2026 por 12.309 unidades.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT p.product_sk, p.description, SUM(fs.quantity) AS total_units FROM public.fact_sales AS fs JOIN public.dim_product AS p ON fs.product_sk = p.product_sk WHERE fs.is_return = FALSE GROUP BY p.product_sk, p.description ORDER BY total_units ASC LIMIT 10",
+        "results": [
+          {
+            "product_sk": 2,
+            "description": "MOCHILA IMPERMEABLE NEGRA",
+            "total_units": "22882729"
+          },
+          {
+            "product_sk": 0,
+            "description": "BOTELLA DE AGUA TERMICA",
+            "total_units": "22930611"
+          },
+          {
+            "product_sk": 6,
+            "description": "SOPORTE ERGONOMICO PARA LAPTOP",
+            "total_units": "22932197"
+          },
+          {
+            "product_sk": 1,
+            "description": "CUADERNO DE NOTAS RETRO",
+            "total_units": "22949561"
+          },
+          {
+            "product_sk": 7,
+            "description": "LAMPARA LED DE ESCRITORIO",
+            "total_units": "22954328"
+          },
+          {
+            "product_sk": 3,
+            "description": "AUDIFONOS INALAMBRICOS",
+            "total_units": "22963750"
+          },
+          {
+            "product_sk": 8,
+            "description": "TAZA DE CERAMICA BLANCA",
+            "total_units": "22966273"
+          },
+          {
+            "product_sk": 5,
+            "description": "TECLADO MECANICO RGB",
+            "total_units": "22975471"
+          },
+          {
+            "product_sk": 4,
+            "description": "AGENDA PLANIFICADORA 2026",
+            "total_units": "22975929"
+          },
+          {
+            "product_sk": 9,
+            "description": "SET DE BOLIGRAFOS PREMIUM",
+            "total_units": "22988238"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": 13,
+  "fecha": "2026-12-09",
+  "pregunta": "¿En qué mes se registró la mayor cantidad de transacciones?",
+  "esperado": [
+    {
+      "mes": "2025-08-01",
+      "facturas": 339109
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿En qué mes se registró la mayor cantidad de transacciones?",
+    "fuentes_contexto": [
+      "devoluciones_y_transacciones",
+      "periodos_temporales"
+    ],
+    "answer": "En el mes con mayor número de transacciones se registró **agosto de 2025**, con **339 109 transacciones distintas** (contando facturas únicas y excluyendo devoluciones).",
+    "sql": "SELECT d.year, d.month, COUNT(DISTINCT fs.invoice) AS transacciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = FALSE GROUP BY d.year, d.month ORDER BY transacciones DESC LIMIT 1",
+    "results": [
+      {
+        "year": 2025,
+        "month": 8,
+        "transacciones": 339109
+      }
+    ],
+    "grafica": null,
+    "analisis": "En el mes con mayor número de transacciones se registró **agosto de 2025**, con **339 109 transacciones distintas** (contando facturas únicas y excluyendo devoluciones).",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT CAST(DATE_TRUNC('MONTH', d.date) AS DATE) AS month, COUNT(DISTINCT fs.invoice) AS transacciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = FALSE GROUP BY month ORDER BY transacciones DESC LIMIT 1",
+        "results": [],
+        "truncated": false,
+        "status": "error",
+        "error": "No se pudo ejecutar la consulta. Revisa el esquema y simplificala."
+      },
+      {
+        "sql": "SELECT d.year, d.month, COUNT(DISTINCT fs.invoice) AS transacciones FROM public.fact_sales AS fs JOIN public.dim_date AS d ON fs.date_sk = d.date_sk WHERE fs.is_return = FALSE GROUP BY d.year, d.month ORDER BY transacciones DESC LIMIT 1",
+        "results": [
+          {
+            "year": 2025,
+            "month": 8,
+            "transacciones": 339109
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

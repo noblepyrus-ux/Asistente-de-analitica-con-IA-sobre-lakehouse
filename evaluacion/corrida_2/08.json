@@ -1,0 +1,165 @@
+{
+  "id": 8,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cómo han evolucionado las ventas mes a mes este año?",
+  "esperado": [
+    {
+      "mes": "2026-01-01",
+      "sum": "1242106718.53"
+    },
+    {
+      "mes": "2026-02-01",
+      "sum": "1122657674.25"
+    },
+    {
+      "mes": "2026-03-01",
+      "sum": "1242435281.00"
+    },
+    {
+      "mes": "2026-04-01",
+      "sum": "1202051272.99"
+    },
+    {
+      "mes": "2026-05-01",
+      "sum": "1242161409.64"
+    },
+    {
+      "mes": "2026-06-01",
+      "sum": "1200409765.20"
+    },
+    {
+      "mes": "2026-07-01",
+      "sum": "1239925920.87"
+    },
+    {
+      "mes": "2026-08-01",
+      "sum": "1240002684.31"
+    },
+    {
+      "mes": "2026-09-01",
+      "sum": "1204529707.58"
+    },
+    {
+      "mes": "2026-10-01",
+      "sum": "1242133174.84"
+    },
+    {
+      "mes": "2026-11-01",
+      "sum": "1054608020.89"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cómo han evolucionado las ventas mes a mes este año?",
+    "fuentes_contexto": [
+      "periodos_temporales",
+      "productos_mas_vendidos"
+    ],
+    "answer": "Evolución de ventas (excluyendo devoluciones) mes a mes en 2026:\n\n| Mes (inicio) | Ventas |\n|--------------|--------|\n| 2026‑01‑01 | 1 242 106 718.53 |\n| 2026‑02‑01 | 1 122 657 674.25 |\n| 2026‑03‑01 | 1 242 435 281.00 |\n| 2026‑04‑01 | 1 202 051 272.99 |\n| 2026‑05‑01 | 1 242 161 409.64 |\n| 2026‑06‑01 | 1 200 409 765.20 |\n| 2026‑07‑01 | 1 239 925 920.87 |\n| 2026‑08‑01 | 1 240 002 684.31 |\n| 2026‑09‑01 | 1 204 529 707.58 |\n| 2026‑10‑01 | 1 242 133 174.84 |\n| 2026‑11‑01 | 1 054 608 020.89 |\n\nLos valores corresponden a la suma de **total_amount** de `fact_sales` donde `is_return = false`, agrupados por cada mes del año actual. No hay datos aún para diciembre, por lo que la tabla termina en noviembre.",
+    "sql": "SELECT CAST(DATE_TRUNC('MONTH', d.date) AS DATE) AS month_start, ROUND(CAST(SUM(f.total_amount) AS DECIMAL), 2) AS ventas FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = EXTRACT(YEAR FROM CURRENT_DATE) GROUP BY month_start ORDER BY month_start",
+    "results": [
+      {
+        "month_start": "2026-01-01",
+        "ventas": "1242106718.53"
+      },
+      {
+        "month_start": "2026-02-01",
+        "ventas": "1122657674.25"
+      },
+      {
+        "month_start": "2026-03-01",
+        "ventas": "1242435281.00"
+      },
+      {
+        "month_start": "2026-04-01",
+        "ventas": "1202051272.99"
+      },
+      {
+        "month_start": "2026-05-01",
+        "ventas": "1242161409.64"
+      },
+      {
+        "month_start": "2026-06-01",
+        "ventas": "1200409765.20"
+      },
+      {
+        "month_start": "2026-07-01",
+        "ventas": "1239925920.87"
+      },
+      {
+        "month_start": "2026-08-01",
+        "ventas": "1240002684.31"
+      },
+      {
+        "month_start": "2026-09-01",
+        "ventas": "1204529707.58"
+      },
+      {
+        "month_start": "2026-10-01",
+        "ventas": "1242133174.84"
+      },
+      {
+        "month_start": "2026-11-01",
+        "ventas": "1054608020.89"
+      }
+    ],
+    "grafica": null,
+    "analisis": "Evolución de ventas (excluyendo devoluciones) mes a mes en 2026:\n\n| Mes (inicio) | Ventas |\n|--------------|--------|\n| 2026‑01‑01 | 1 242 106 718.53 |\n| 2026‑02‑01 | 1 122 657 674.25 |\n| 2026‑03‑01 | 1 242 435 281.00 |\n| 2026‑04‑01 | 1 202 051 272.99 |\n| 2026‑05‑01 | 1 242 161 409.64 |\n| 2026‑06‑01 | 1 200 409 765.20 |\n| 2026‑07‑01 | 1 239 925 920.87 |\n| 2026‑08‑01 | 1 240 002 684.31 |\n| 2026‑09‑01 | 1 204 529 707.58 |\n| 2026‑10‑01 | 1 242 133 174.84 |\n| 2026‑11‑01 | 1 054 608 020.89 |\n\nLos valores corresponden a la suma de **total_amount** de `fact_sales` donde `is_return = false`, agrupados por cada mes del año actual. No hay datos aún para diciembre, por lo que la tabla termina en noviembre.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT CAST(DATE_TRUNC('MONTH', d.date) AS DATE) AS month_start, ROUND(CAST(SUM(f.total_amount) AS DECIMAL), 2) AS ventas FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE AND d.year = EXTRACT(YEAR FROM CURRENT_DATE) GROUP BY month_start ORDER BY month_start",
+        "results": [
+          {
+            "month_start": "2026-01-01",
+            "ventas": "1242106718.53"
+          },
+          {
+            "month_start": "2026-02-01",
+            "ventas": "1122657674.25"
+          },
+          {
+            "month_start": "2026-03-01",
+            "ventas": "1242435281.00"
+          },
+          {
+            "month_start": "2026-04-01",
+            "ventas": "1202051272.99"
+          },
+          {
+            "month_start": "2026-05-01",
+            "ventas": "1242161409.64"
+          },
+          {
+            "month_start": "2026-06-01",
+            "ventas": "1200409765.20"
+          },
+          {
+            "month_start": "2026-07-01",
+            "ventas": "1239925920.87"
+          },
+          {
+            "month_start": "2026-08-01",
+            "ventas": "1240002684.31"
+          },
+          {
+            "month_start": "2026-09-01",
+            "ventas": "1204529707.58"
+          },
+          {
+            "month_start": "2026-10-01",
+            "ventas": "1242133174.84"
+          },
+          {
+            "month_start": "2026-11-01",
+            "ventas": "1054608020.89"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

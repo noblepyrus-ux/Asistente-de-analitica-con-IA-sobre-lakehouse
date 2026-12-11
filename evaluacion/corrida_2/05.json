@@ -1,0 +1,42 @@
+{
+  "id": 5,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuál es el promedio de venta por transacción?",
+  "esperado": [
+    {
+      "round": "32510.50"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuál es el promedio de venta por transacción?",
+    "fuentes_contexto": [
+      "ticket_promedio",
+      "devoluciones_y_transacciones"
+    ],
+    "answer": "El ticket promedio por transacción (factura) es **32 510,50**. Se calculó sumando el `total_amount` de todas las filas de `fact_sales` donde `is_return = false` y dividiendo ese total entre la cantidad de facturas distintas (`COUNT(DISTINCT invoice)`).",
+    "sql": "SELECT ROUND(CAST(SUM(total_amount) AS DECIMAL) / NULLIF(COUNT(DISTINCT invoice), 0), 2) AS ticket_promedio FROM public.fact_sales WHERE is_return = FALSE",
+    "results": [
+      {
+        "ticket_promedio": "32510.50"
+      }
+    ],
+    "grafica": null,
+    "analisis": "El ticket promedio por transacción (factura) es **32 510,50**. Se calculó sumando el `total_amount` de todas las filas de `fact_sales` donde `is_return = false` y dividiendo ese total entre la cantidad de facturas distintas (`COUNT(DISTINCT invoice)`).",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT ROUND(CAST(SUM(total_amount) AS DECIMAL) / NULLIF(COUNT(DISTINCT invoice), 0), 2) AS ticket_promedio FROM public.fact_sales WHERE is_return = FALSE",
+        "results": [
+          {
+            "ticket_promedio": "32510.50"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

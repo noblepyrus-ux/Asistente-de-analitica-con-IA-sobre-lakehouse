@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lakehouse-ai-assistant
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NEON_READONLY_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: DB_SCHEMA
+        value: public
+      - key: ALLOWED_TABLES
+        value: dim_product,dim_customer,dim_date,fact_sales
+      - key: MAX_ROWS
+        value: "100"
+      - key: STATEMENT_TIMEOUT_MS
+        value: "30000"
+      - key: MAX_AGENT_STEPS
+        value: "18"

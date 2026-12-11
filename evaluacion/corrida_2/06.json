@@ -1,0 +1,45 @@
+{
+  "id": 6,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Qué día de la semana se vende más?",
+  "esperado": [
+    {
+      "weekday": "Thursday",
+      "ventas": "4200783645.65"
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Qué día de la semana se vende más?",
+    "fuentes_contexto": [
+      "periodos_temporales",
+      "productos_mas_vendidos"
+    ],
+    "answer": "El día de la semana con mayor venta (excluyendo devoluciones) es **jueves**, con un total de ≈ 4.200 mil millones en `total_amount`.",
+    "sql": "SELECT d.weekday, SUM(f.total_amount) AS total_sales FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.weekday ORDER BY total_sales DESC LIMIT 1",
+    "results": [
+      {
+        "weekday": "Thursday",
+        "total_sales": "4200783645.65"
+      }
+    ],
+    "grafica": null,
+    "analisis": "El día de la semana con mayor venta (excluyendo devoluciones) es **jueves**, con un total de ≈ 4.200 mil millones en `total_amount`.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT d.weekday, SUM(f.total_amount) AS total_sales FROM public.fact_sales AS f JOIN public.dim_date AS d ON f.date_sk = d.date_sk WHERE f.is_return = FALSE GROUP BY d.weekday ORDER BY total_sales DESC LIMIT 1",
+        "results": [
+          {
+            "weekday": "Thursday",
+            "total_sales": "4200783645.65"
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": 20,
+  "fecha": "2026-12-09",
+  "pregunta": "¿Cuántas facturas únicas hay en la base de datos?",
+  "esperado": [
+    {
+      "count": 899990
+    }
+  ],
+  "http": 200,
+  "obtenido": {
+    "question": "¿Cuántas facturas únicas hay en la base de datos?",
+    "fuentes_contexto": [
+      "devoluciones_y_transacciones",
+      "clientes_y_paises"
+    ],
+    "answer": "Hay **899 990 facturas únicas** registradas en la tabla `fact_sales`.",
+    "sql": "SELECT COUNT(DISTINCT invoice) AS facturas_unicas FROM public.fact_sales",
+    "results": [
+      {
+        "facturas_unicas": 899990
+      }
+    ],
+    "grafica": null,
+    "analisis": "Hay **899 990 facturas únicas** registradas en la tabla `fact_sales`.",
+    "truncated": false,
+    "status": "success",
+    "queries": [
+      {
+        "sql": "SELECT COUNT(DISTINCT invoice) AS facturas_unicas FROM public.fact_sales",
+        "results": [
+          {
+            "facturas_unicas": 899990
+          }
+        ],
+        "truncated": false,
+        "status": "success",
+        "error": null
+      }
+    ]
+  }
+}
